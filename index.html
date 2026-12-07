@@ -350,8 +350,10 @@ textarea:focus,input:focus{outline:none;border-color:rgba(217,181,110,.6);box-sh
 
 /* A client's voice: a cream strip between the problems and the work */
 .voice{background:#F3EBDD;color:#0A2A1D;margin-top:6rem;padding:4.5rem 0}
-.voice blockquote{margin:0 auto;max-width:50rem;text-align:center}
-.voice blockquote p{font:600 clamp(26px,3.4vw,40px)/1.2 var(--sans);letter-spacing:-.03em;margin:0}
+.voice .quotes{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;max-width:68rem;margin:0 auto}
+.voice blockquote{margin:0;text-align:center}
+.voice blockquote p{font:600 clamp(21px,2.3vw,28px)/1.3 var(--sans);letter-spacing:-.025em;margin:0}
+@media (max-width:760px){.voice .quotes{grid-template-columns:1fr;gap:3rem}}
 .voice cite{display:block;margin-top:1.6rem;font:500 16px var(--sans);font-style:normal;color:#55605A}
 .voice cite b{display:block;font-weight:700;color:#0A2A1D;margin-bottom:.15rem}
 .voice cite::before{content:"";display:block;width:48px;height:2px;background:#C9A45C;margin:0 auto 1.2rem}
@@ -528,12 +530,18 @@ textarea:focus,input:focus{outline:none;border-color:rgba(217,181,110,.6);box-sh
 
 </div>
 
-<section class="voice reveal" aria-label="What a client said">
+<section class="voice reveal" aria-label="What clients said">
   <div class="wrap">
+    <div class="quotes">
+    <blockquote>
+      <p>"The pay portal that was created for my business made receiving payments so much easier and efficient! I have less stress on me and it helps me keep track of all payments, whether they're on time or late!"</p>
+      <cite><b>Jova A.</b> Suite owner, Rent Day</cite>
+    </blockquote>
     <blockquote>
       <p>"This site is just so beautiful and what I envisioned and even more."</p>
       <cite><b>Raine Bowe</b> Creator of Wondersaurs</cite>
     </blockquote>
+    </div>
   </div>
 </section>
 

@@ -113,8 +113,10 @@ section{padding:4rem 0}
 .flags div{border:1px solid var(--line);border-radius:14px;padding:.7rem .9rem}
 .flags b{display:block;font:800 26px var(--sans);color:var(--gold)}
 .flags span{font-size:13px;color:var(--dim)}
-.quote{max-width:40rem;margin:4rem auto 0;text-align:center}
-.quote p{font:600 clamp(22px,3vw,30px)/1.35 var(--sans);letter-spacing:-.02em;margin:0 0 .8rem}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;max-width:64rem;margin:4rem auto 0}
+.quote{text-align:center}
+@media (max-width:760px){.quotes{grid-template-columns:1fr;gap:2.5rem}}
+.quote p{font:600 clamp(20px,2.2vw,26px)/1.35 var(--sans);letter-spacing:-.02em;margin:0 0 .8rem}
 .quote small{color:var(--dim);font-size:15px}
 @media (max-width:760px){.projects{grid-template-columns:1fr}}
 </style>
@@ -245,9 +247,15 @@ section{padding:4rem 0}
       </article>
   </div>
 
+  <div class="quotes">
+  <div class="quote reveal">
+    <p>"The pay portal that was created for my business made receiving payments so much easier and efficient! I have less stress on me and it helps me keep track of all payments, whether they're on time or late!"</p>
+    <small>Jova A., suite owner, Rent Day</small>
+  </div>
   <div class="quote reveal">
     <p>"This site is just so beautiful and what I envisioned and even more."</p>
     <small>Raine Bowe, creator of Wondersaurs</small>
+  </div>
   </div>
 
   <section class="end">
