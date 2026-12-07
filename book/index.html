@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Book a call · Built by Capri</title>
+<meta name="description" content="Book a free 30 minute call with Capri. Tell her what is hardest about running your business, then pick a time.">
+<link rel="canonical" href="https://builtbycapri.com/book/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Built by Capri">
+<meta property="og:url" content="https://builtbycapri.com/book/">
+<meta property="og:title" content="Book a call · Built by Capri">
+<meta property="og:description" content="Book a free 30 minute call with Capri. Tell her what is hardest about running your business, then pick a time.">
+<meta property="og:image" content="https://builtbycapri.com/og-emerald.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#020D09; --text:#F3EBDD; --dim:#A49C8E; --line:rgba(217,181,110,.32); --gold:#E8C987;
+  --grad:linear-gradient(100deg,#C9A45C 0%,#E8C987 28%,#FFF4DA 50%,#E8C987 72%,#C9A45C 100%);
+  --sans:"Manrope",system-ui,sans-serif; --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.55 var(--sans);letter-spacing:-.01em;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.wrap{max-width:60rem;margin:0 auto;padding:0 20px}
+.aura{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.aura i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(90px);opacity:.34;animation:float 20s ease-in-out infinite alternate}
+.aura i:nth-child(1){background:#0E6B47;left:-20vmax;top:-30vmax}
+.aura i:nth-child(2){background:#1FA572;right:-25vmax;top:-10vmax;animation-delay:-7s;opacity:.2}
+@keyframes float{to{transform:translate(10vmax,8vmax) scale(1.15)}}
+
+.top{position:sticky;top:0;z-index:10;background:rgba(2,13,9,.94);border-bottom:1px solid var(--line)}
+.top .wrap{max-width:68rem;display:flex;justify-content:space-between;align-items:center;height:60px}
+.brand{font:600 17px var(--sans);color:var(--text);text-decoration:none;letter-spacing:-.02em}
+.brand img{display:block;height:46px;width:auto}
+.topnav{display:flex;align-items:center;gap:1.1rem}
+.topnav a:not(.mini){color:var(--dim);text-decoration:none;font:600 14px var(--sans)}
+.topnav{gap:1.3rem}.topnav a{position:relative;padding:.3rem 0}
+.topnav a[aria-current]{color:var(--text)!important}
+.topnav a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:-.15rem;height:2px;border-radius:2px;background:#C9A45C}
+@media (max-width:560px){.topnav{gap:1rem}.topnav a[href="/"]{display:none}}
+.mini{font:700 13px var(--sans);color:#14110C;background:#F3EBDD;padding:.4rem .9rem;border-radius:99px;text-decoration:none}
+
+.intro{padding:clamp(4rem,12vw,8rem) 0 3rem;text-align:center}
+.eyebrow{font:600 15px var(--sans);color:var(--dim);margin:0 0 1rem}
+h1{font:700 clamp(44px,8vw,88px)/1.02 var(--sans);letter-spacing:-.045em;margin:0}
+.grad{background:var(--grad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s linear infinite}
+@keyframes sheen{to{background-position:200% 0}}
+.intro .lead{font:500 clamp(19px,2.6vw,23px)/1.45 var(--sans);color:var(--dim);max-width:38rem;margin:1.6rem auto 0}
+.intro .lead b{color:var(--text);font-weight:600}
+
+h2{font:700 clamp(32px,5vw,52px)/1.05 var(--sans);letter-spacing:-.04em;margin:0 0 1.6rem;text-align:center}
+section{padding:4rem 0}
+.creds{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.cred{border:1px solid var(--line);border-radius:24px;padding:1.6rem}
+.cred .k{font:800 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 .6rem}
+.cred h3{font:700 22px/1.2 var(--sans);letter-spacing:-.025em;margin:0 0 .3rem}
+.cred .sm{color:var(--dim);font-size:14px;margin:0 0 1rem}
+.cred p{margin:0;color:var(--dim);font-size:16px}
+.cred p b{color:var(--text);font-weight:600}
+
+.steps{display:grid;gap:1.1rem;max-width:44rem;margin:0 auto}
+.step{display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:start;padding:1.4rem 0;border-top:1px solid var(--line)}
+.step:last-child{border-bottom:1px solid var(--line)}
+.step i{font-style:normal;width:12px;height:12px;border-radius:50%;margin-top:.55rem;background:#C9A45C;box-shadow:0 0 18px rgba(232,201,135,.6)}
+.step h3{font:700 22px/1.2 var(--sans);letter-spacing:-.025em;margin:0 0 .3rem}
+.step p{margin:0;color:var(--dim)}
+
+.why{max-width:40rem;margin:0 auto}
+.why p{font:500 clamp(18px,2.2vw,20px)/1.6 var(--sans);color:var(--dim);margin:0 0 1.2rem}
+.why p b{color:var(--text);font-weight:600}
+
+.end{text-align:center;padding:4rem 0 3rem}
+.end p{color:var(--dim);font-size:19px;margin:0 0 1.8rem}
+.btn{position:relative;overflow:hidden;font:700 17px var(--sans);background:linear-gradient(180deg,#FBF4E6,#E8DCC4);color:#14110C;border:0;border-radius:99px;padding:1rem 1.7rem;text-decoration:none;display:inline-block;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(201,164,92,.55),0 8px 30px -14px rgba(217,181,110,.45)}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.9),transparent);transform:skewX(-20deg);animation:glint 3.6s ease-in-out infinite}
+@keyframes glint{0%,60%{left:-60%}100%{left:130%}}
+
+.foot{text-align:center;padding:2rem 0 5rem}
+.links{display:flex;gap:1.4rem;justify-content:center;flex-wrap:wrap}
+.links a,.foot small a{color:var(--dim);text-decoration:none;font-size:15px}
+.foot small{display:block;color:var(--dim);margin-top:1.4rem;font-size:14px}
+@media (hover:hover){.links a:hover,.foot small a:hover,.topnav a:not(.mini):hover{color:var(--gold)}}
+
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.seen{opacity:1;transform:none}
+@media (max-width:760px){.creds{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+<script defer src="/_vercel/insights/script.js"></script>
+<style>
+.box{max-width:40rem;margin:0 auto;border:1px solid var(--line);border-radius:28px;padding:clamp(1.3rem,4vw,2.2rem)}
+.box label{display:block;font:600 15px var(--sans);color:var(--text);margin-top:1.2rem}
+.box label span{color:var(--dim);font-weight:500}
+.box input,.box textarea{width:100%;font:400 17px/1.45 var(--sans);color:var(--text);background:transparent;border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;margin-top:.5rem}
+.box textarea{min-height:6.5rem;resize:vertical}
+.box input::placeholder,.box textarea::placeholder{color:#5E625F}
+.box input:focus,.box textarea:focus{outline:none;border-color:rgba(217,181,110,.6);box-shadow:0 0 0 4px rgba(217,181,110,.1)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.two label{margin-top:1.2rem}
+.box .btn{border:0;cursor:pointer;margin-top:1.6rem;font-family:var(--sans)}
+.box small{display:block;color:var(--dim);font-size:14px;margin-top:.8rem}
+.track{display:flex;justify-content:center;gap:.6rem;margin:0 0 2rem;font:600 14px var(--sans);color:var(--dim)}
+.track b{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem .95rem;border:1px solid var(--line);border-radius:99px;font-weight:600}
+.track b i{font-style:normal;width:1.4rem;height:1.4rem;border-radius:50%;display:grid;place-items:center;font-size:12px;background:rgba(217,181,110,.14);color:var(--gold)}
+.track b.on{color:var(--text);border-color:rgba(217,181,110,.7)}
+.track b.on i{background:#E8C987;color:#14110C}
+#cal{display:none;max-width:60rem;margin:0 auto;scroll-margin-top:90px}
+#about{scroll-margin-top:90px}
+#cal.on{display:block}
+#cal .hi{text-align:center;color:var(--dim);margin:0 0 1.2rem;font-size:18px}
+#cal .hi b{color:var(--text);font-weight:600}
+.calframe{border:1px solid var(--line);border-radius:28px;overflow:hidden;background:#fff}
+.calbox{min-width:300px;height:700px}
+.back{display:block;margin:1.2rem auto 0;background:none;border:0;color:var(--dim);font:600 15px var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:560px){.two{grid-template-columns:1fr}.two label{margin-top:1.2rem}.calbox{height:760px}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="aura" aria-hidden="true"><i></i><i></i></div>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/builtbycapri-logo.png" alt="Built by Capri" width="300" height="128"></a>
+  <nav class="topnav"><a href="/">Home</a><a href="/work/">Work</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+</div></header>
+
+<div class="wrap">
+  <section class="intro">
+    <p class="eyebrow reveal">Free 30 minute call</p>
+    <h1 class="reveal">Let's <span class="grad">talk.</span></h1>
+    <p class="lead reveal">Tell me a little about your business, then pick a time. I read your answers before we talk, so the call goes straight to the fix.</p>
+  </section>
+
+  <div class="track reveal" aria-hidden="true"><b class="on" id="t1"><i>1</i>About you</b><b id="t2"><i>2</i>Pick a time</b></div>
+
+  <form class="box reveal" id="about">
+    <input name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <div class="two">
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    </div>
+    <div class="two">
+      <label>Business name <span>(optional)</span><input name="business" autocomplete="organization"></label>
+      <label>Phone <span>(optional)</span><input name="phone" type="tel" autocomplete="tel"></label>
+    </div>
+    <label>Your business in a sentence<input name="what" required placeholder="What you do and who you do it for"></label>
+    <label>What's hardest right now?<textarea name="hardest" required placeholder="The one thing eating your time or money. Rough is fine, that's what the call is for."></textarea></label>
+    <label>What do you use today? <span>(optional)</span><input name="tools" placeholder="Your website, booking app, spreadsheets, or the social media accounts you use"></label>
+    <button class="btn" type="submit">Choose a time</button>
+    <small id="note">Takes about a minute. Only I see your answers.</small>
+  </form>
+
+  <section id="cal" aria-live="polite">
+    <p class="hi">Thanks, <b id="who">friend</b>. Now pick a time that works for you.</p>
+    <div class="calframe"><div class="calbox" id="widget"></div></div>
+    <button class="back" type="button" id="back">Edit my answers</button>
+  </section>
+
+  <footer class="foot" style="margin-top:4rem">
+    <nav class="links"><a href="/">Home</a><a href="/about/">About</a><a href="/work/">All my work</a><a href="/salons/">Salons</a><a href="/barbershops/">Barbershops</a><a href="/privacy/">Privacy</a><a href="/tos/">Terms</a></nav>
+    <small>Capri · Built by Capri · Miami · <a href="mailto:hello@builtbycapri.com">hello@builtbycapri.com</a></small>
+  </footer>
+</div>
+
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+<script>
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("seen"); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+const CAL = "https://calendly.com/hello-builtbycapri/30min?hide_gdpr_banner=1";
+const form = document.getElementById("about"), cal = document.getElementById("cal");
+let first = "friend", shown = "";
+
+function showCalendar(name, email) {
+  form.hidden = true; cal.classList.add("on");
+  document.getElementById("t1").classList.remove("on"); document.getElementById("t2").classList.add("on");
+  document.getElementById("who").textContent = first;
+  const key = name + "|" + email;
+  if (shown === key) return;
+  shown = key;
+  const box = document.getElementById("widget"); box.innerHTML = "";
+  const start = () => window.Calendly
+    ? Calendly.initInlineWidget({ url: CAL + "&name=" + encodeURIComponent(name) + "&email=" + encodeURIComponent(email), parentElement: box })
+    : setTimeout(start, 150);
+  start();
+  cal.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+form.onsubmit = async (e) => {
+  e.preventDefault();
+  const f = new FormData(form), btn = form.querySelector('button[type="submit"]'), note = document.getElementById("note");
+  const name = f.get("name").toString().trim(), email = f.get("email").toString().trim();
+  first = name.split(" ")[0] || "friend";
+  const project = [
+    "Their business: " + f.get("what").toString().trim(),
+    "Hardest right now: " + f.get("hardest").toString().trim(),
+    f.get("tools").toString().trim() && "Uses today: " + f.get("tools").toString().trim(),
+  ].filter(Boolean).join("\n");
+  btn.disabled = true; note.textContent = "One moment...";
+  // Send the answers to Capri, but never let a failed send stop someone from booking.
+  try {
+    await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ name, email, phone: f.get("phone"), business: f.get("business"), project, company_site: f.get("company_site"), source: "Book a call" }) });
+  } catch (err) {}
+  btn.disabled = false; note.textContent = "Takes about a minute. Only I see your answers.";
+  showCalendar(name, email);
+};
+
+document.getElementById("back").onclick = () => {
+  cal.classList.remove("on"); form.hidden = false;
+  document.getElementById("t2").classList.remove("on"); document.getElementById("t1").classList.add("on");
+  form.scrollIntoView({ behavior: "smooth", block: "start" });
+};
+
+// When the booking goes through, finish on my own confirmation page.
+window.addEventListener("message", (e) => {
+  if (e.origin !== "https://calendly.com" || !e.data || e.data.event !== "calendly.event_scheduled") return;
+  location.href = "/booked/?invitee_first_name=" + encodeURIComponent(first);
+});
+</script>
+</body>
+</html>
