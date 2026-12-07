@@ -120,6 +120,7 @@ section{padding:4rem 0}
 @media (max-width:560px){.two{grid-template-columns:1fr}.two label{margin-top:1.2rem}.calbox{height:760px}}
 [hidden]{display:none!important}
 </style>
+<!-- Meta Pixel Code --><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', '1850103902572677'); fbq('track', 'PageView');</script><noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1850103902572677&ev=PageView&noscript=1"/></noscript><!-- End Meta Pixel Code -->
 </head>
 <body>
 <div class="aura" aria-hidden="true"><i></i><i></i></div>
@@ -207,6 +208,7 @@ form.onsubmit = async (e) => {
     await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({ name, email, phone: f.get("phone"), business: f.get("business"), project, company_site: f.get("company_site"), source: "Book a call" }) });
   } catch (err) {}
+  window.fbq && fbq("track", "Lead", { content_name: "Book a call" });
   btn.disabled = false; note.textContent = "Takes about a minute. Only I see your answers.";
   showCalendar(name, email);
 };
@@ -220,7 +222,9 @@ document.getElementById("back").onclick = () => {
 // When the booking goes through, finish on my own confirmation page.
 window.addEventListener("message", (e) => {
   if (e.origin !== "https://calendly.com" || !e.data || e.data.event !== "calendly.event_scheduled") return;
-  location.href = "/booked/?invitee_first_name=" + encodeURIComponent(first);
+  window.fbq && fbq("track", "Schedule");
+  // A moment for the booking to reach Meta before the page changes.
+  setTimeout(() => { location.href = "/booked/?invitee_first_name=" + encodeURIComponent(first); }, 400);
 });
 </script>
 </body>
