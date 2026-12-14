@@ -285,7 +285,7 @@ textarea:focus,input:focus{outline:none;border-color:rgba(217,181,110,.6);box-sh
 .reveal.seen{opacity:1;transform:none}
 
 @media (max-width:560px){.two{grid-template-columns:1fr}.swap{text-align:center}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 
 /* Problem cards: their own voice, an icon for each */
 #cards{gap:1.2rem}
@@ -420,11 +420,196 @@ textarea:focus,input:focus{outline:none;border-color:rgba(217,181,110,.6);box-sh
 .roi li::before{content:"";position:absolute;left:0;top:.35em;width:.6rem;height:.6rem;border-radius:2px;background:#C9A45C}
 @media (max-width:760px){.roi{grid-template-columns:1fr;padding:1.8rem 1.4rem;gap:1.4rem}.roi ul{columns:1}.pitch p{font-size:17px}}
 .tier-tag{margin:.45rem 0 0;color:#E2C383;font-size:15.5px;line-height:1.4;font-weight:500}
+/* Quick questions: the ad and "Tell me" open straight onto these, one per screen. */
+.qz{display:none;position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
+.qz-on .qz{display:block}.qz-on,.qz-on body{overflow:hidden}
+.qz::before{content:"";position:fixed;left:-30vmax;top:-40vmax;width:80vmax;height:80vmax;border-radius:50%;background:#0E6B47;filter:blur(100px);opacity:.34;pointer-events:none}
+.qz-in{position:relative;max-width:34rem;min-height:100%;margin:0 auto;padding:0 20px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.qz-top{display:flex;align-items:center;justify-content:space-between;height:64px;flex:none}
+.qz-top img{display:block;height:42px;width:auto}
+.qz-x,.qz-back{font:600 15px var(--sans);color:var(--dim);background:none;border:0;padding:10px 0;min-width:44px;min-height:44px;cursor:pointer}
+.qz-x{text-align:right}.qz-back{text-align:left;align-self:flex-start;margin-top:4px}
+.qz-x:hover,.qz-back:hover{color:var(--text)}
+.qz-bar{height:3px;border-radius:3px;background:rgba(217,181,110,.2);overflow:hidden;flex:none}
+.qz-bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:3px;transition:width .5s var(--ease)}
+.qz-step{padding:6px 0 8px;animation:qzin .4s var(--ease)}
+@keyframes qzin{from{opacity:0;transform:translateX(18px)}}
+.qz h2{font:700 clamp(30px,8vw,46px)/1.08 var(--sans);letter-spacing:-.04em;margin:0 0 1.2rem;text-align:left;outline:0;text-wrap:balance;overflow-wrap:anywhere}
+.qz-sub{color:var(--dim);margin:-.6rem 0 1.2rem;font-size:17px}
+.qz-opts{display:grid;gap:8px}
+@media (min-width:700px){.qz-step{padding-top:5vh}}
+.qz-o{width:100%;text-align:left;font:600 17.5px/1.3 var(--sans);letter-spacing:-.01em;color:var(--text);background:rgba(14,107,71,.12);border:1px solid var(--line);border-radius:16px;padding:12px 18px;min-height:50px;cursor:pointer;transition:border-color .2s,background .2s}
+@media (hover:hover){.qz-o:hover{border-color:#E8C987}}
+.qz-o.on{background:#F3EBDD;color:#14110C;border-color:#F3EBDD}
+.qz-form{display:grid;gap:12px}
+.qz-form input[type=text],.qz-form input[type=tel],.qz-form input[type=email]{width:100%;font:500 17px var(--sans);color:var(--text);background:rgba(14,107,71,.12);border:1px solid var(--line);border-radius:16px;padding:16px 18px;min-height:56px}
+.qz-form input::placeholder{color:var(--dim)}
+.qz :is(button,input,a):focus-visible{outline:2px solid #E8C987;outline-offset:2px}
+.qz-form .btn,.qz-done .btn{width:100%;text-align:center;justify-content:center}
+.qz-note{color:var(--dim);font-size:15px;margin:0;min-height:1.4em}
+.qz-note.bad{color:#F0B79A}
+.qz-price{border:1px solid var(--line);border-radius:24px;padding:22px;margin:0 0 1.2rem}
+.qz-price h3{font:700 21px/1.2 var(--sans);letter-spacing:-.025em;margin:0 0 .25rem}
+.qz-price p{margin:0;color:var(--dim);font-size:16px}
+.qz-price dl{margin:1.1rem 0 1rem;display:grid;gap:.5rem;border-top:1px solid var(--line);padding-top:1rem}
+.qz-price dl div{display:flex;justify-content:space-between;align-items:baseline}
+.qz-price dt{color:var(--dim)}.qz-price dd{margin:0;font:700 24px var(--sans);letter-spacing:-.03em;color:#E8C987}
+.qz-price .fine{font-size:14.5px}
+.qz-terms{margin:1.2rem 0 0;color:var(--dim);font-size:14.5px}.qz-terms a{color:#E8C987}
+.qz-done .qz-look{display:block;width:100%;text-align:center;font:600 16px var(--sans);color:var(--dim);background:none;border:0;padding:16px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.qz-step{animation:none}.qz-bar i{transition:none}}
 </style>
+<script>if(location.hash==="#plan"||(history.state&&history.state.qz))document.documentElement.classList.add("qz-on");window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
 <script defer src="/_vercel/insights/script.js"></script>
-<!-- Meta Pixel Code --><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', '1036106722125920'); fbq('track', 'PageView');</script><noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1036106722125920&ev=PageView&noscript=1"/></noscript><!-- End Meta Pixel Code -->
+<!-- Meta Pixel Code --><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('set', 'autoConfig', false, '1036106722125920'); fbq('init', '1036106722125920'); fbq('track', 'PageView');</script><noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1036106722125920&ev=PageView&noscript=1"/></noscript><!-- End Meta Pixel Code -->
 </head>
 <body>
+<div class="qz" id="qz" role="dialog" aria-modal="true" aria-label="A few quick questions"><div class="qz-in">
+  <div class="qz-top"><img src="/builtbycapri-logo.png" alt="Built by Capri" width="300" height="128"><button type="button" class="qz-x" id="qzX">Close</button></div>
+  <div class="qz-bar"><i id="qzBar"></i></div>
+  <button type="button" class="qz-back" id="qzBack">Back</button>
+  <div id="qzStage"></div>
+</div></div>
+<script>
+// Quick questions. Answers point to one of the plan builder's starting points, so prices live in one place (START).
+(() => {
+  const root = document.documentElement, stage = document.getElementById("qzStage"), qz = document.getElementById("qz");
+  const NOT_OPEN = "Not open yet", OTHER = "Something else";
+  const TYPES = ["Services", "Shop or online store", "Food", "Rentals or real estate", "Creative", NOT_OPEN, OTHER];
+  const HARD = { "I take bookings in my DMs": "booking", "I chase people to pay me": "auto", "I need a website, or a better one": "site",
+    "I do the same tasks every day": "auto", "I want to sell online": "store", "It's all in my head or a spreadsheet": "custom", [OTHER]: null };
+  const FIRST = { "Everything, from scratch": "launch", "A website": "site", "A way to take bookings": "booking",
+    "A way to sell online": "store", "An app I want to build": "custom", [OTHER]: null };
+  const STAGES = ["Just an idea", "Getting started", "Up and running", "Growing or expanding"];
+  const a = {}; let at = "type", sent = false, busy = false, sending = false;
+  // Answers stay in this tab only, so a reload or coming back from the booking page picks up where they left off.
+  const keep = () => { try { sessionStorage.setItem("qz", JSON.stringify({ a, sent })); } catch {} };
+  const wipe = () => { for (const k in a) delete a[k]; sent = false; try { sessionStorage.removeItem("qz"); } catch {} };
+
+  const path = () => ["type", "hard", ...(a.type === NOT_OPEN ? [] : ["stage"]), "reach"];
+  const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  // Step names only. Nothing anyone types or their contact details go to analytics.
+  const track = (step) => { window.va("event", { name: "Quick questions", data: { step } }); window.fbq && fbq("trackCustom", "QuickQuestions", { step }); };
+  const opts = (list, on) => `<div class="qz-opts">${list.map((o) => `<button type="button" class="qz-o${o === on ? " on" : ""}" aria-pressed="${o === on}" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+
+  const VIEWS = {
+    type: () => `<h2 tabindex="-1">What type of business do you own?</h2>${opts(TYPES, a.type)}`,
+    hard: () => `<h2 tabindex="-1">${a.type === NOT_OPEN ? "What do you need first?" : "What's hardest right now?"}</h2>${opts(Object.keys(a.type === NOT_OPEN ? FIRST : HARD), a.hard)}`,
+    other: () => `<h2 tabindex="-1">Tell me what's going on.</h2><form class="qz-form" id="qzOther"><input type="text" name="own" maxlength="190" required aria-label="What's going on" placeholder="A few words is fine" value="${esc(a.own || "")}"><button class="btn" type="submit">Next</button></form>`,
+    stage: () => `<h2 tabindex="-1">Where's your business at?</h2>${opts(STAGES, a.stage)}`,
+    reach: () => `<h2 tabindex="-1">Where can I reach you?</h2><p class="qz-sub">You'll see your starting price next, and I'll reach out within a day.</p>
+      <form class="qz-form" id="qzReach" novalidate><input name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <p class="qz-note" id="qzNote" role="status">Phone or email, either one works.</p>
+      <input type="text" name="name" required autocomplete="name" aria-describedby="qzNote" aria-label="Your name" placeholder="Your name" value="${esc(a.name || "")}">
+      <input type="tel" name="phone" autocomplete="tel" aria-describedby="qzNote" aria-label="Phone" placeholder="Phone" value="${esc(a.phone || "")}">
+      <input type="email" name="email" autocomplete="email" aria-describedby="qzNote" aria-label="Email" placeholder="Email" value="${esc(a.email || "")}">
+      <button class="btn" type="submit">See my starting price</button></form>`,
+    done: () => { const k = startFor(), s = START[k], blue = k === "blue";
+      return `<div class="qz-done"><h2 tabindex="-1">Got it, ${esc(a.name.split(" ")[0])}.</h2><p class="qz-sub">I'll reach out within a day. Here's where something like this starts.</p>
+      <div class="qz-price"><h3>${blue ? "Business Blueprint" : s.name}</h3><p>${blue ? "We map what you need and you leave with a written plan." : s.note + "."}</p>
+      <dl><div><dt>Setup</dt><dd>${range(s.setup, s.plus)}</dd></div>${s.mo[1] ? `<div><dt>Monthly</dt><dd>${range(s.mo, s.plus)}</dd></div>` : ""}</dl>
+      <p class="fine">${blue ? "No monthly fee. If you hire me to build it, the $199 comes off your build." : k === "launch" ? "Launch pricing, in exchange for a review and permission to feature your site. Anything you add is priced on our call." : "This is a base price. Your final price depends on what you actually need. We settle it on a free call, and you get it in writing before anything starts."}</p></div>
+      <a class="btn" href="/book/">Book a free call now</a>
+      <p class="qz-terms">${blue ? "" : "The monthly covers your license, hosting, maintenance and support, with a 12 month minimum. Half the setup is due to start and the rest at launch." + (s.setup[1] >= 500 ? " Setups of $500 or more can be spread over three months for 10% more." : "")} <a href="/payments/">How payment works</a></p>
+      <button type="button" class="qz-look" id="qzLook">Look around the site</button></div>`; },
+  };
+
+  function startFor() {
+    if (a.hard !== OTHER) return (a.type === NOT_OPEN ? FIRST : HARD)[a.hard];
+    if (UNSURE.test(a.own || "")) return "blue";
+    const keys = WORDS.filter(([re]) => re.test(a.own || "")).map(([, k]) => k);
+    return PRIORITY.find((k) => keys.includes(k)) || "blue";
+  }
+  // The furthest step their answers allow, so an old history entry never opens a screen with nothing behind it.
+  function valid(step) {
+    if (step === "type" || !a.type) return "type";
+    if (step === "hard" || !a.hard) return "hard";
+    if (a.hard === OTHER && (step === "other" || !a.own)) return "other";
+    if (a.type !== NOT_OPEN && (step === "stage" || !a.stage)) return "stage";
+    return step === "done" && sent ? "done" : "reach";
+  }
+  function show(step) {
+    at = step; keep();
+    const p = path(), i = p.indexOf(step === "other" ? "hard" : step);
+    stage.innerHTML = `<div class="qz-step">${VIEWS[step]()}</div>`;
+    document.getElementById("qzBar").style.width = (step === "done" ? 100 : ((i + (step === "other" ? 1.5 : 1)) / (p.length + 1)) * 100) + "%";
+    document.getElementById("qzBack").style.visibility = step === "type" || step === "done" ? "hidden" : "";
+    qz.scrollTop = 0;
+    if (step !== "type") stage.querySelector("h2").focus({ preventScroll: true });
+    track(step);
+  }
+  const go = (step) => { history.pushState({ qz: step }, ""); show(step); };
+  const after = (step) => { const p = path(); return p[p.indexOf(step) + 1]; };
+  // Everything behind the questions is out of reach for keyboards and screen readers while they're open.
+  const shut = (on) => document.querySelectorAll("body > :not(.qz):not(script)").forEach((el) => { el.inert = on; });
+  function open() { root.classList.add("qz-on"); shut(true); show("type"); }
+  function close() { root.classList.remove("qz-on"); shut(false); const cta = document.querySelector(".hero-cta"); if (cta) cta.focus({ preventScroll: true }); }
+  window.openQuestions = () => { if (sent) wipe(); history.pushState({ qz: "type" }, ""); open(); document.getElementById("qzX").focus({ preventScroll: true }); };
+
+  stage.addEventListener("click", (e) => {
+    if (e.target.closest("#qzLook")) return leave();
+    const b = e.target.closest(".qz-o"); if (!b || busy) return;
+    const v = b.dataset.o, step = at;
+    if (step === "type" && (a.type === NOT_OPEN) !== (v === NOT_OPEN)) { delete a.hard; delete a.stage; }
+    a[step] = v;
+    stage.querySelectorAll(".qz-o").forEach((o) => { o.classList.toggle("on", o === b); o.setAttribute("aria-pressed", o === b); });
+    // Taps stay off until the next question has been up a moment, so a double tap can't answer it.
+    busy = true;
+    setTimeout(() => { if (at === step && root.classList.contains("qz-on")) go(step === "hard" && v === OTHER ? "other" : after(step)); setTimeout(() => { busy = false; }, 320); }, 180);
+  });
+  stage.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    if (e.target.id === "qzOther") { a.own = f.get("own").trim(); if (a.own) go(after("hard")); return; }
+    if (sending) return;
+    const note = document.getElementById("qzNote"), btn = e.target.querySelector(".btn");
+    const say = (t, bad) => { note.textContent = t; note.classList.toggle("bad", !!bad); };
+    const wrong = (field, t) => { say(t, true); const el = e.target.elements[field]; el.setAttribute("aria-invalid", "true"); el.focus({ preventScroll: true }); note.scrollIntoView({ block: "start" }); };
+    e.target.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
+    ["name", "phone", "email"].forEach((k) => { a[k] = f.get(k).trim(); });
+    if (!a.name) return wrong("name", "Add your name so I know who I'm talking to.");
+    if (a.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email)) return wrong("email", "That email doesn't look right.");
+    if (!a.email && a.phone.replace(/\D/g, "").length < 7) return wrong("phone", a.phone ? "That phone number looks short." : "Add a phone number or an email so I can reach you.");
+    const k = startFor(), s = START[k];
+    const price = `${range(s.setup, s.plus)} to start${s.mo[1] ? `, then ${range(s.mo, s.plus)} a month` : ""}`;
+    const lock = (on) => { sending = on; btn.disabled = on; ["qzBack", "qzX"].forEach((id) => { document.getElementById(id).disabled = on; }); };
+    lock(true); say("Sending..."); btn.textContent = "Sending...";
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 15000);
+    try {
+      const r = await fetch("/api/contact", { signal: stop.signal, method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({
+        name: a.name, phone: a.phone, email: a.email, business: a.type, stage: a.stage || NOT_OPEN, problems: [a.hard === OTHER ? a.own : a.hard],
+        services: [`${k === "blue" ? "Business Blueprint" : s.name}: ${price}`], estimate: range(s.setup, s.plus), company_site: f.get("company_site"), source: "Quick questions" }) });
+      const out = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(out.error || "That didn't send. Try again in a minute.");
+      sent = true; lock(false); window.fbq && fbq("track", "Lead", { content_name: "Quick questions" });
+      go("done");
+    } catch (err) { lock(false); btn.textContent = "See my starting price"; say(err instanceof TypeError || err.name === "AbortError" ? "That didn't send. Check your connection and try again." : err.message, true); note.scrollIntoView({ block: "start" }); } finally { clearTimeout(timer); }
+  });
+  function leave() { if (sending) return; close(); history.pushState(null, "", location.pathname + location.search); scrollTo({ top: 0, behavior: "instant" }); }
+  document.getElementById("qzX").onclick = leave;
+  document.getElementById("qzBack").onclick = () => history.back();
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && root.classList.contains("qz-on")) leave(); });
+  addEventListener("popstate", (e) => {
+    const step = e.state && e.state.qz;
+    // Nothing moves while a message is on its way.
+    if (sending) return history.pushState({ qz: "reach" }, "");
+    if (step && sent && step !== "done") history.replaceState(null, "");
+    if (!step || (sent && step !== "done")) return root.classList.contains("qz-on") && close();
+    if (!root.classList.contains("qz-on")) { root.classList.add("qz-on"); shut(true); }
+    show(valid(step));
+  });
+  // A fresh visit shows question one right away. Coming back waits for the prices further down the page.
+  const back = history.state && history.state.qz;
+  if (back) {
+    try { const old = JSON.parse(sessionStorage.getItem("qz")) || {}; Object.assign(a, old.a); sent = !!old.sent; } catch {}
+  } else if (root.classList.contains("qz-on")) { wipe(); history.replaceState({ qz: "type" }, ""); show("type"); }
+  window.startQuestions = () => {
+    if (back && !(sent && back !== "done")) { const step = valid(back); history.replaceState({ qz: step }, ""); show(step); }
+    else if (back) { root.classList.remove("qz-on"); history.replaceState(null, ""); }
+    shut(root.classList.contains("qz-on"));
+  };
+})();
+</script>
 <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <header class="top"><div class="wrap">
@@ -493,7 +678,7 @@ textarea:focus,input:focus{outline:none;border-color:rgba(217,181,110,.6);box-sh
         <div class="total"><span>To start</span><b id="sum">$0</b></div>
         <div class="total mo"><span>Monthly</span><b id="mo">$0</b></div>
         <p class="care" id="care"></p>
-        <p class="fine" id="fine">Prices are starting points. We settle your features and final price on a free call. You pay half the setup to start and the rest at launch. <a href="/payments/">How payment works</a></p>
+        <p class="fine" id="fine">These are base prices. Your final price depends on what you actually need. We settle it on a free call, and you get it in writing before anything starts. You pay half the setup to start and the rest at launch. <a href="/payments/">How payment works</a></p>
         <button type="button" class="btn" id="sendPlan" disabled>Send my plan to Capri</button>
         <form class="ask" id="ask" hidden>
           <div id="askBody">
@@ -718,11 +903,8 @@ let ii = 0, ci = 0, del = false;
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("seen"); io.unobserve(e.target); } }), { threshold: .15 });
 document.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = (el.closest(".hero") ? i * 120 : 0) + "ms"; io.observe(el); });
 
-// "Tell me yours" lands on the plan builder, clear of the header.
-document.querySelectorAll('a[href="#plan"]:not(#planbar)').forEach((l) => l.onclick = (e) => {
-  e.preventDefault();
-  document.getElementById("plan").scrollIntoView({ behavior: "smooth", block: "start" });
-});
+// "Tell me" opens the quick questions.
+document.querySelector(".hero-cta").onclick = (e) => { e.preventDefault(); openQuestions(); };
 
 // The plan builder. Problems suggest a starting point, the visitor can change it,
 // then adds features (priced on the call) and extras (priced here). The sheet shows
@@ -775,6 +957,8 @@ const WORDS = [
   [/\b(spreadsheets?|track\w*|in my head|dashboards?|apps?|system\w*|inventory|staff|reports?|idea|ai)\b/i, "custom"],
   [/\b(fund\w*|loans?|credit|capital|lenders?|money to grow|grants?)\b/i, "fund"],
 ];
+
+const UNSURE = /not sure|don['’]?t know|no idea|unsure|confus/i;
 
 const $ = (id) => document.getElementById(id);
 const chipsEl = $("chips"), rowsEl = $("rows"), sumEl = $("sum"), moEl = $("mo"), careEl = $("care"), sendBtn = $("sendPlan"),
@@ -842,8 +1026,8 @@ function render() {
     : `The monthly is your ${({ custom: "app", portal: "portal", auto: "automation" })[start] || (ex.includes("app") ? "website and app" : "website")} license and care plan: hosting, maintenance and support. 12 month minimum.${start === "launch" ? " Launch pricing, in exchange for a review and permission to feature your site." : ""}`;
 
   $("fine").innerHTML = (start === "blue" ? "You pay the $199 when you book your session."
-    : start === "launch" ? `Your price is set. ${money(625)} to start, and the rest at launch.${feats.size ? " Any features you add are priced on our call." : ""}`
-    : "Prices are starting points. We settle your features and final price on a free call. You pay half the setup to start and the rest at launch.")
+    : start === "launch" ? `Your price is set. ${money(625)} to start, and the rest at launch, or ask about a payment plan.${feats.size ? " Any features you add are priced on our call." : ""}`
+    : "These are base prices. Your final price depends on what you actually need. We settle it on a free call, and you get it in writing before anything starts. You pay half the setup to start and the rest at launch." + (s && t.setup[1] >= 500 ? " Setups of $500 or more can be spread over three months for 10% more." : ""))
     + ' <a href="/payments/">How payment works</a>';
   const any = !!(s || ex.length);
   sendBtn.disabled = !any;
@@ -877,7 +1061,7 @@ $("own").onsubmit = (e) => {
   e.preventDefault();
   const input = $("ownText"), text = input.value.trim();
   if (!text) return;
-  const unsure = /not sure|don't know|dont know|no idea|unsure|confus/i.test(text);
+  const unsure = UNSURE.test(text);
   const keys = unsure ? [] : [...new Set(WORDS.filter(([re]) => re.test(text)).map(([, k]) => k))];
   const c = document.createElement("button");
   c.type = "button"; c.className = "chip own-chip on"; c.dataset.k = (keys.length ? keys : ["blue"]).join(",");
@@ -953,6 +1137,10 @@ document.getElementById("ask").onsubmit = async (e) => {
     note.textContent = err.message; btn.disabled = false;
   }
 };
+
+startQuestions();
+// "Build your plan" links on the other pages still open the full builder.
+if (location.hash === "#build") { openPick(); render(); requestAnimationFrame(() => pickEl.scrollIntoView({ behavior: "instant", block: "start" })); }
 </script>
 </body>
 </html>
