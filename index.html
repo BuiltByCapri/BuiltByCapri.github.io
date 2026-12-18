@@ -479,7 +479,7 @@ textarea:focus,input:focus{outline:none;border-color:rgba(217,181,110,.6);box-sh
   const OTHER = "Something else";
   // Each ad links with its own utm_campaign, so leads and analytics say which ad brought them, and the tax ad gets a tax answer first.
   const AD = (new URLSearchParams(location.search).get("utm_campaign") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 20);
-  const HARD = { ...(AD === "tax" ? { "I don't know what my business owes until tax time": "auto" } : {}), "I take bookings in my DMs": "booking", "I chase people to pay me": "auto", "I do the same tasks every day": "auto",
+  const HARD = { ...(AD === "tax" ? { "I don't know what my business owes until tax time": "numbers" } : {}), "I take bookings in my DMs": "booking", "I chase people to pay me": "auto", "I do the same tasks every day": "auto",
     "It's all in my head or a spreadsheet": "custom", "I need a website, or a better one": "site", "I want to sell online": "store",
     "I'm just getting started": "launch", [OTHER]: null };
   const a = {}; let at = "hard", sent = false, busy = false, sending = false;
@@ -914,6 +914,8 @@ const START = {
   portal:  { name: "Client portal", note: "A private place for your clients to log in", setup: [750, 1500], mo: [150, 250] },
   custom:  { name: "Custom application", note: "An app or tool built around how you work", setup: [1000, 2500], plus: true, mo: [200, 400] },
   auto:    { name: "Business automation", note: "Reminders, follow-ups and payment links that run themselves", setup: [300, 750], mo: [100, 150] },
+  // Offered through the tax ad's questions only, so it isn't in ORDER and the plan builder doesn't list it.
+  numbers: { name: "Know Your Numbers", note: "Connect what you already use so you can see what came in, what went out, and what to set aside", setup: [150, 150], mo: [50, 50] },
   blue:    { name: "Not sure, help me figure it out", note: "Business Blueprint: we map what you need and you leave with a written plan", setup: [199, 199], mo: [0, 0] },
 };
 const ORDER = ["launch", "site", "booking", "store", "portal", "custom", "auto", "blue"];
