@@ -477,7 +477,9 @@ textarea:focus,input:focus{outline:none;border-color:rgba(217,181,110,.6);box-sh
   const root = document.documentElement, stage = document.getElementById("qzStage"), qz = document.getElementById("qz");
   // Two screens: the problem the ad named, then where to send the plan. Business type and stage come up on the call.
   const OTHER = "Something else";
-  const HARD = { "I take bookings in my DMs": "booking", "I chase people to pay me": "auto", "I do the same tasks every day": "auto",
+  // Each ad links with its own utm_campaign, so leads and analytics say which ad brought them, and the tax ad gets a tax answer first.
+  const AD = (new URLSearchParams(location.search).get("utm_campaign") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 20);
+  const HARD = { ...(AD === "tax" ? { "I don't know what my business owes until tax time": "auto" } : {}), "I take bookings in my DMs": "booking", "I chase people to pay me": "auto", "I do the same tasks every day": "auto",
     "It's all in my head or a spreadsheet": "custom", "I need a website, or a better one": "site", "I want to sell online": "store",
     "I'm just getting started": "launch", [OTHER]: null };
   const a = {}; let at = "hard", sent = false, busy = false, sending = false;
@@ -488,7 +490,7 @@ textarea:focus,input:focus{outline:none;border-color:rgba(217,181,110,.6);box-sh
   const path = () => ["hard", "reach"];
   const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   // Step names only. Nothing anyone types or their contact details go to analytics.
-  const track = (step) => { window.va("event", { name: "Quick questions", data: { step } }); window.fbq && fbq("trackCustom", "QuickQuestions", { step }); };
+  const track = (step) => { window.va("event", { name: "Quick questions", data: { step, ad: AD || "none" } }); window.fbq && fbq("trackCustom", "QuickQuestions", { step, ad: AD || "none" }); };
   const opts = (list, on) => `<div class="qz-opts">${list.map((o) => `<button type="button" class="qz-o${o === on ? " on" : ""}" aria-pressed="${o === on}" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
 
   const VIEWS = {
@@ -573,10 +575,10 @@ textarea:focus,input:focus{outline:none;border-color:rgba(217,181,110,.6);box-sh
     try {
       const r = await fetch("/api/contact", { signal: stop.signal, method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({
         name: a.name, phone: a.phone, email: a.email, project: a.notes, problems: [a.hard === OTHER ? a.own : a.hard],
-        services: [`${k === "blue" ? "Business Blueprint" : s.name}: ${price}`], estimate: range(s.setup, s.plus), company_site: f.get("company_site"), source: "Quick questions" }) });
+        services: [`${k === "blue" ? "Business Blueprint" : s.name}: ${price}`], estimate: range(s.setup, s.plus), company_site: f.get("company_site"), source: AD ? `Quick questions, ${AD} ad` : "Quick questions" }) });
       const out = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(out.error || "That didn't send. Try again in a minute.");
-      sent = true; lock(false); window.fbq && fbq("track", "Lead", { content_name: "Quick questions" });
+      sent = true; lock(false); window.fbq && fbq("track", "Lead", { content_name: "Quick questions", ad: AD || "none" });
       go("done");
     } catch (err) { lock(false); btn.textContent = "See my starting price"; say(err instanceof TypeError || err.name === "AbortError" ? "That didn't send. Check your connection and try again." : err.message, true); note.scrollIntoView({ block: "start" }); } finally { clearTimeout(timer); }
   });
