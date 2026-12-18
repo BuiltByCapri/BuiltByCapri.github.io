@@ -442,9 +442,10 @@ textarea:focus,input:focus{outline:none;border-color:rgba(217,181,110,.6);box-sh
 @media (hover:hover){.qz-o:hover{border-color:#E8C987}}
 .qz-o.on{background:#F3EBDD;color:#14110C;border-color:#F3EBDD}
 .qz-form{display:grid;gap:12px}
-.qz-form input[type=text],.qz-form input[type=tel],.qz-form input[type=email]{width:100%;font:500 17px var(--sans);color:var(--text);background:rgba(14,107,71,.12);border:1px solid var(--line);border-radius:16px;padding:16px 18px;min-height:56px}
-.qz-form input::placeholder{color:var(--dim)}
-.qz :is(button,input,a):focus-visible{outline:2px solid #E8C987;outline-offset:2px}
+.qz-form input[type=text],.qz-form input[type=tel],.qz-form input[type=email],.qz-form textarea{width:100%;font:500 17px var(--sans);color:var(--text);background:rgba(14,107,71,.12);border:1px solid var(--line);border-radius:16px;padding:16px 18px;min-height:56px}
+.qz-form :is(input,textarea)::placeholder{color:var(--dim)}
+.qz-form textarea{resize:vertical;line-height:1.4}
+.qz :is(button,input,textarea,a):focus-visible{outline:2px solid #E8C987;outline-offset:2px}
 .qz-form .btn,.qz-done .btn{width:100%;text-align:center;justify-content:center}
 .qz-note{color:var(--dim);font-size:15px;margin:0;min-height:1.4em}
 .qz-note.bad{color:#F0B79A}
@@ -499,6 +500,7 @@ textarea:focus,input:focus{outline:none;border-color:rgba(217,181,110,.6);box-sh
       <input type="text" name="name" required autocomplete="name" aria-describedby="qzNote" aria-label="Your name" placeholder="Your name" value="${esc(a.name || "")}">
       <input type="tel" name="phone" autocomplete="tel" aria-describedby="qzNote" aria-label="Phone" placeholder="Phone" value="${esc(a.phone || "")}">
       <input type="email" name="email" autocomplete="email" aria-describedby="qzNote" aria-label="Email" placeholder="Email" value="${esc(a.email || "")}">
+      <textarea name="notes" rows="3" maxlength="1000" aria-label="Anything you want me to know, optional" placeholder="Anything you want me to know? (optional)">${esc(a.notes || "")}</textarea>
       <button class="btn" type="submit">See my starting price</button></form>`,
     done: () => { const k = startFor(), s = START[k], blue = k === "blue";
       return `<div class="qz-done"><h2 tabindex="-1">Got it, ${esc(a.name.split(" ")[0])}.</h2><p class="qz-sub">I'll reach out within a day. Here's where something like this starts.</p>
@@ -559,7 +561,7 @@ textarea:focus,input:focus{outline:none;border-color:rgba(217,181,110,.6);box-sh
     const say = (t, bad) => { note.textContent = t; note.classList.toggle("bad", !!bad); };
     const wrong = (field, t) => { say(t, true); const el = e.target.elements[field]; el.setAttribute("aria-invalid", "true"); el.focus({ preventScroll: true }); note.scrollIntoView({ block: "start" }); };
     e.target.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
-    ["name", "phone", "email"].forEach((k) => { a[k] = f.get(k).trim(); });
+    ["name", "phone", "email", "notes"].forEach((k) => { a[k] = f.get(k).trim(); });
     if (!a.name) return wrong("name", "Add your name so I know who I'm talking to.");
     if (a.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email)) return wrong("email", "That email doesn't look right.");
     if (!a.email && a.phone.replace(/\D/g, "").length < 7) return wrong("phone", a.phone ? "That phone number looks short." : "Add a phone number or an email so I can reach you.");
@@ -570,7 +572,7 @@ textarea:focus,input:focus{outline:none;border-color:rgba(217,181,110,.6);box-sh
     const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 15000);
     try {
       const r = await fetch("/api/contact", { signal: stop.signal, method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({
-        name: a.name, phone: a.phone, email: a.email, problems: [a.hard === OTHER ? a.own : a.hard],
+        name: a.name, phone: a.phone, email: a.email, project: a.notes, problems: [a.hard === OTHER ? a.own : a.hard],
         services: [`${k === "blue" ? "Business Blueprint" : s.name}: ${price}`], estimate: range(s.setup, s.plus), company_site: f.get("company_site"), source: "Quick questions" }) });
       const out = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(out.error || "That didn't send. Try again in a minute.");
