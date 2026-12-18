@@ -474,30 +474,26 @@ textarea:focus,input:focus{outline:none;border-color:rgba(217,181,110,.6);box-sh
 // Quick questions. Answers point to one of the plan builder's starting points, so prices live in one place (START).
 (() => {
   const root = document.documentElement, stage = document.getElementById("qzStage"), qz = document.getElementById("qz");
-  const NOT_OPEN = "Not open yet", OTHER = "Something else";
-  const TYPES = ["Services", "Shop or online store", "Food", "Rentals or real estate", "Creative", NOT_OPEN, OTHER];
-  const HARD = { "I take bookings in my DMs": "booking", "I chase people to pay me": "auto", "I need a website, or a better one": "site",
-    "I do the same tasks every day": "auto", "I want to sell online": "store", "It's all in my head or a spreadsheet": "custom", [OTHER]: null };
-  const FIRST = { "Everything, from scratch": "launch", "A website": "site", "A way to take bookings": "booking",
-    "A way to sell online": "store", "An app I want to build": "custom", [OTHER]: null };
-  const STAGES = ["Just an idea", "Getting started", "Up and running", "Growing or expanding"];
-  const a = {}; let at = "type", sent = false, busy = false, sending = false;
+  // Two screens: the problem the ad named, then where to send the plan. Business type and stage come up on the call.
+  const OTHER = "Something else";
+  const HARD = { "I take bookings in my DMs": "booking", "I chase people to pay me": "auto", "I do the same tasks every day": "auto",
+    "It's all in my head or a spreadsheet": "custom", "I need a website, or a better one": "site", "I want to sell online": "store",
+    "I'm just getting started": "launch", [OTHER]: null };
+  const a = {}; let at = "hard", sent = false, busy = false, sending = false;
   // Answers stay in this tab only, so a reload or coming back from the booking page picks up where they left off.
   const keep = () => { try { sessionStorage.setItem("qz", JSON.stringify({ a, sent })); } catch {} };
   const wipe = () => { for (const k in a) delete a[k]; sent = false; try { sessionStorage.removeItem("qz"); } catch {} };
 
-  const path = () => ["type", "hard", ...(a.type === NOT_OPEN ? [] : ["stage"]), "reach"];
+  const path = () => ["hard", "reach"];
   const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   // Step names only. Nothing anyone types or their contact details go to analytics.
   const track = (step) => { window.va("event", { name: "Quick questions", data: { step } }); window.fbq && fbq("trackCustom", "QuickQuestions", { step }); };
   const opts = (list, on) => `<div class="qz-opts">${list.map((o) => `<button type="button" class="qz-o${o === on ? " on" : ""}" aria-pressed="${o === on}" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
 
   const VIEWS = {
-    type: () => `<h2 tabindex="-1">What type of business do you own?</h2>${opts(TYPES, a.type)}`,
-    hard: () => `<h2 tabindex="-1">${a.type === NOT_OPEN ? "What do you need first?" : "What's hardest right now?"}</h2>${opts(Object.keys(a.type === NOT_OPEN ? FIRST : HARD), a.hard)}`,
+    hard: () => `<h2 tabindex="-1">What's taking up most of your time?</h2><p class="qz-sub">Pick the closest one.</p>${opts(Object.keys(HARD), a.hard)}`,
     other: () => `<h2 tabindex="-1">Tell me what's going on.</h2><form class="qz-form" id="qzOther"><input type="text" name="own" maxlength="190" required aria-label="What's going on" placeholder="A few words is fine" value="${esc(a.own || "")}"><button class="btn" type="submit">Next</button></form>`,
-    stage: () => `<h2 tabindex="-1">Where's your business at?</h2>${opts(STAGES, a.stage)}`,
-    reach: () => `<h2 tabindex="-1">Where can I reach you?</h2><p class="qz-sub">You'll see your starting price next, and I'll reach out within a day.</p>
+    reach: () => `<h2 tabindex="-1">Where should I send your plan?</h2><p class="qz-sub">I'll reach out within a day with your plan. You'll see your starting price right after this.</p>
       <form class="qz-form" id="qzReach" novalidate><input name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <p class="qz-note" id="qzNote" role="status">Phone or email, either one works.</p>
       <input type="text" name="name" required autocomplete="name" aria-describedby="qzNote" aria-label="Your name" placeholder="Your name" value="${esc(a.name || "")}">
@@ -515,17 +511,15 @@ textarea:focus,input:focus{outline:none;border-color:rgba(217,181,110,.6);box-sh
   };
 
   function startFor() {
-    if (a.hard !== OTHER) return (a.type === NOT_OPEN ? FIRST : HARD)[a.hard];
+    if (a.hard !== OTHER) return HARD[a.hard];
     if (UNSURE.test(a.own || "")) return "blue";
     const keys = WORDS.filter(([re]) => re.test(a.own || "")).map(([, k]) => k);
     return PRIORITY.find((k) => keys.includes(k)) || "blue";
   }
   // The furthest step their answers allow, so an old history entry never opens a screen with nothing behind it.
   function valid(step) {
-    if (step === "type" || !a.type) return "type";
-    if (step === "hard" || !a.hard) return "hard";
+    if (step === "hard" || !a.hard || !(a.hard in HARD)) return "hard";
     if (a.hard === OTHER && (step === "other" || !a.own)) return "other";
-    if (a.type !== NOT_OPEN && (step === "stage" || !a.stage)) return "stage";
     return step === "done" && sent ? "done" : "reach";
   }
   function show(step) {
@@ -533,24 +527,23 @@ textarea:focus,input:focus{outline:none;border-color:rgba(217,181,110,.6);box-sh
     const p = path(), i = p.indexOf(step === "other" ? "hard" : step);
     stage.innerHTML = `<div class="qz-step">${VIEWS[step]()}</div>`;
     document.getElementById("qzBar").style.width = (step === "done" ? 100 : ((i + (step === "other" ? 1.5 : 1)) / (p.length + 1)) * 100) + "%";
-    document.getElementById("qzBack").style.visibility = step === "type" || step === "done" ? "hidden" : "";
+    document.getElementById("qzBack").style.visibility = step === "hard" || step === "done" ? "hidden" : "";
     qz.scrollTop = 0;
-    if (step !== "type") stage.querySelector("h2").focus({ preventScroll: true });
+    if (step !== "hard") stage.querySelector("h2").focus({ preventScroll: true });
     track(step);
   }
   const go = (step) => { history.pushState({ qz: step }, ""); show(step); };
   const after = (step) => { const p = path(); return p[p.indexOf(step) + 1]; };
   // Everything behind the questions is out of reach for keyboards and screen readers while they're open.
   const shut = (on) => document.querySelectorAll("body > :not(.qz):not(script)").forEach((el) => { el.inert = on; });
-  function open() { root.classList.add("qz-on"); shut(true); show("type"); }
+  function open() { root.classList.add("qz-on"); shut(true); show("hard"); }
   function close() { root.classList.remove("qz-on"); shut(false); const cta = document.querySelector(".hero-cta"); if (cta) cta.focus({ preventScroll: true }); }
-  window.openQuestions = () => { if (sent) wipe(); history.pushState({ qz: "type" }, ""); open(); document.getElementById("qzX").focus({ preventScroll: true }); };
+  window.openQuestions = () => { if (sent) wipe(); history.pushState({ qz: "hard" }, ""); open(); document.getElementById("qzX").focus({ preventScroll: true }); };
 
   stage.addEventListener("click", (e) => {
     if (e.target.closest("#qzLook")) return leave();
     const b = e.target.closest(".qz-o"); if (!b || busy) return;
     const v = b.dataset.o, step = at;
-    if (step === "type" && (a.type === NOT_OPEN) !== (v === NOT_OPEN)) { delete a.hard; delete a.stage; }
     a[step] = v;
     stage.querySelectorAll(".qz-o").forEach((o) => { o.classList.toggle("on", o === b); o.setAttribute("aria-pressed", o === b); });
     // Taps stay off until the next question has been up a moment, so a double tap can't answer it.
@@ -577,7 +570,7 @@ textarea:focus,input:focus{outline:none;border-color:rgba(217,181,110,.6);box-sh
     const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 15000);
     try {
       const r = await fetch("/api/contact", { signal: stop.signal, method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({
-        name: a.name, phone: a.phone, email: a.email, business: a.type, stage: a.stage || NOT_OPEN, problems: [a.hard === OTHER ? a.own : a.hard],
+        name: a.name, phone: a.phone, email: a.email, problems: [a.hard === OTHER ? a.own : a.hard],
         services: [`${k === "blue" ? "Business Blueprint" : s.name}: ${price}`], estimate: range(s.setup, s.plus), company_site: f.get("company_site"), source: "Quick questions" }) });
       const out = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(out.error || "That didn't send. Try again in a minute.");
@@ -602,7 +595,7 @@ textarea:focus,input:focus{outline:none;border-color:rgba(217,181,110,.6);box-sh
   const back = history.state && history.state.qz;
   if (back) {
     try { const old = JSON.parse(sessionStorage.getItem("qz")) || {}; Object.assign(a, old.a); sent = !!old.sent; } catch {}
-  } else if (root.classList.contains("qz-on")) { wipe(); history.replaceState({ qz: "type" }, ""); show("type"); }
+  } else if (root.classList.contains("qz-on")) { wipe(); history.replaceState({ qz: "hard" }, ""); show("hard"); }
   window.startQuestions = () => {
     if (back && !(sent && back !== "done")) { const step = valid(back); history.replaceState({ qz: step }, ""); show(step); }
     else if (back) { root.classList.remove("qz-on"); history.replaceState(null, ""); }
