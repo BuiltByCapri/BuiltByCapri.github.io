@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Blog · Built by Capri</title>
+<meta name="description" content="Business problems, and the systems that solve them. Plain answers for small business owners.">
+<link rel="canonical" href="https://builtbycapri.com/blog/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Built by Capri">
+<meta property="og:url" content="https://builtbycapri.com/blog/">
+<meta property="og:title" content="Blog · Built by Capri">
+<meta property="og:description" content="Business problems, and the systems that solve them. Plain answers for small business owners.">
+<meta property="og:image" content="https://builtbycapri.com/og-emerald.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/blog/blog.css">
+<script defer src="/_vercel/insights/script.js"></script>
+<!-- Meta Pixel Code --><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', '1036106722125920'); fbq('track', 'PageView');</script><noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1036106722125920&ev=PageView&noscript=1"/></noscript><!-- End Meta Pixel Code -->
+</head>
+<body>
+<div class="aura" aria-hidden="true"><i></i><i></i></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/builtbycapri-logo.png" alt="Built by Capri" width="300" height="128"></a>
+  <nav class="topnav"><a href="/">Home</a><a href="/work/">Work</a><a href="/blog/" aria-current="page">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+</div></header>
+
+<div class="wrap">
+  <section class="intro">
+    <h1>The <span class="grad">blog</span></h1>
+    <p class="lead">Business problems, and the systems that solve them. Plain answers for small business owners.</p>
+  </section>
+  <div class="cats" role="group" aria-label="Categories"><button type="button" class="cat" data-cat="" aria-pressed="true">All</button><button type="button" class="cat" data-cat="operations" aria-pressed="false">Business Operations</button><button type="button" class="cat" data-cat="automation" aria-pressed="false">Automation &amp; Technology</button><button type="button" class="cat" data-cat="industry" aria-pressed="false">Industry Guides</button><button type="button" class="cat" data-cat="projects" aria-pressed="false">Built by Capri Projects</button><button type="button" class="cat" data-cat="growth" aria-pressed="false">Business Growth</button></div>
+  <p class="purpose" id="purpose" aria-live="polite"></p>
+  <ul class="posts" id="posts">
+    <li class="post" data-cat="operations"><p class="k">Business Operations</p><h2><a href="/blog/signs-your-booking-process-costs-you-clients/">Five signs your booking process is costing you clients</a></h2><p class="sum">If booking with you takes a conversation, some people never finish it. Here&#x27;s how to tell.</p></li>
+    <li class="post" data-cat="automation"><p class="k">Automation &amp; Technology</p><h2><a href="/blog/how-automatic-payment-reminders-work/">How automatic payment reminders actually work</a></h2><p class="sum">What happens behind the scenes, what clients see, and why it feels less awkward than asking yourself.</p></li>
+    <li class="post" data-cat="industry"><p class="k">Industry Guides</p><h2><a href="/blog/what-a-salon-should-collect-before-a-first-visit/">What a salon should collect before a new client&#x27;s first visit</a></h2><p class="sum">The details that make a first appointment go smoothly, and how to get them before the client sits down.</p></li>
+    <li class="post" data-cat="projects"><p class="k">Built by Capri Projects</p><h2><a href="/blog/casa-luz-sample-salon-site/">Casa Luz: a sample salon site with booking and deposits</a></h2><p class="sum">A made-up salon I built to show what booking without DMs looks like, from picking a stylist to paying a deposit.</p></li>
+    <li class="post" data-cat="growth"><p class="k">Business Growth</p><h2><a href="/blog/why-asking-for-reviews-should-be-a-system/">Why asking for reviews should be a system, not a favor</a></h2><p class="sum">Happy clients mean to leave a review and forget. A simple system fixes that without making it weird.</p></li>
+  </ul>
+  <p class="empty" id="empty" hidden>Nothing here yet. <a href="/?utm_campaign=blog#plan">Tell me your problem</a> and it may become the next post.</p>
+
+  <footer class="foot">
+    <nav class="links"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/work/">All my work</a><a href="/care/">Care plans</a><a href="/salons/">Salons</a><a href="/privacy/">Privacy</a><a href="/tos/">Terms</a></nav>
+    <small>Capri · Built by Capri · Miami · <a href="mailto:hello@builtbycapri.com">hello@builtbycapri.com</a></small>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const P = {"operations": "Help owners identify inefficiencies.", "automation": "Explain practical solutions.", "industry": "For salon, retail, consulting and service businesses.", "projects": "Builds and demos, labeled for what they are.", "growth": "Systems that support growth."}, posts = [...document.querySelectorAll(".post")];
+  const cats = [...document.querySelectorAll(".cat")], purpose = document.getElementById("purpose"), empty = document.getElementById("empty");
+  let cat = new URLSearchParams(location.search).get("c") || "";
+  if (!Object.hasOwn(P, cat)) cat = "";
+  function apply() {
+    let shown = 0;
+    posts.forEach((li) => { const ok = (!cat || li.dataset.cat === cat); li.hidden = !ok; if (ok) shown++; });
+    cats.forEach((b) => b.setAttribute("aria-pressed", b.dataset.cat === cat));
+    purpose.textContent = cat ? P[cat] : "";
+    empty.hidden = shown > 0;
+  }
+  cats.forEach((b) => b.addEventListener("click", () => { cat = b.dataset.cat; history.replaceState(null, "", cat ? "?c=" + cat : location.pathname); apply(); }));
+  apply();
+})();
+</script>
+</body>
+</html>
