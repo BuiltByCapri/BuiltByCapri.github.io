@@ -32,11 +32,6 @@ a{color:var(--gold);text-underline-offset:.18em}
 .find{max-width:44rem;margin:0 auto 1.4rem}
 .find input{width:100%;font:500 17px var(--sans);color:var(--text);background:rgba(243,235,221,.04);border:1px solid var(--line);border-radius:99px;padding:.85rem 1.3rem}
 .find input::placeholder{color:var(--dim)}
-.cats{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;max-width:52rem;margin:0 auto}
-.cat{font:600 14px var(--sans);color:var(--dim);background:none;border:1px solid var(--line);border-radius:99px;padding:.45rem .95rem;cursor:pointer}
-.cat[aria-pressed="true"]{color:#14110C;background:#F3EBDD;border-color:#F3EBDD}
-@media (hover:hover){.cat:not([aria-pressed="true"]):hover{color:var(--text);border-color:var(--gold)}}
-.purpose{min-height:1.6em;text-align:center;color:var(--dim);font-size:15px;margin:1rem 0 0}
 .posts{list-style:none;margin:2.4rem auto 0;padding:0;max-width:44rem}
 .post{border-top:1px solid var(--line);padding:1.6rem 0}
 .post:last-child{border-bottom:1px solid var(--line)}
@@ -45,7 +40,6 @@ a{color:var(--gold);text-underline-offset:.18em}
 .post h2 a{color:var(--text);text-decoration:none}
 @media (hover:hover){.post h2 a:hover{color:var(--gold)}}
 .post p.sum{margin:0;color:var(--dim)}
-.empty{text-align:center;color:var(--dim);padding:2rem 0}
 
 /* Article */
 .article{max-width:40rem;margin:0 auto;padding:clamp(3rem,8vw,5rem) 0 1rem}
