@@ -68,3 +68,4 @@ a{color:var(--gold);text-underline-offset:.18em}
 .links a,.foot small a{color:var(--dim);text-decoration:none;font-size:15px}
 .foot small{display:block;color:var(--dim);margin-top:1.4rem;font-size:14px}
 @media (hover:hover){.links a:hover,.foot small a:hover,.topnav a:hover{color:var(--gold)}}
+.article .sig{margin-top:1.6rem;font-size:19px}
