@@ -26,7 +26,8 @@ a{color:var(--gold);text-underline-offset:.18em}
 .intro{padding:clamp(3.5rem,10vw,6.5rem) 0 2.5rem;text-align:center}
 .intro h1{font:700 clamp(40px,7vw,76px)/1.03 var(--sans);letter-spacing:-.045em;margin:0;text-wrap:balance}
 .grad{background:var(--grad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
-.intro .lead{font:500 clamp(18px,2.4vw,21px)/1.5 var(--sans);color:var(--dim);max-width:36rem;margin:1.4rem auto 0}
+.intro .tag{font:600 clamp(19px,2.6vw,23px)/1.4 var(--sans);color:var(--text);margin:1.2rem auto 0}
+.intro .lead{font:500 clamp(17px,2.2vw,19px)/1.5 var(--sans);color:var(--dim);max-width:34rem;margin:.6rem auto 0}
 
 /* Blog index */
 .find{max-width:44rem;margin:0 auto 1.4rem}
