@@ -35,8 +35,16 @@
     <p class="lead">A place for business questions, fresh perspectives, practical solutions, and smarter ways to work.</p>
   </section>
   <ul class="posts">
+    <li class="post" data-cat="automation" data-publish="2027-01-06"><p class="k">Automation &amp; Technology</p><h2><a href="/blog/how-automatic-payment-reminders-work/">How automatic payment reminders actually work</a></h2><p class="sum">What a reminder system does, what your clients see, and why it feels less awkward than asking yourself.</p></li>
+    <li class="post" data-cat="operations" data-publish="2026-12-30"><p class="k">Business Operations</p><h2><a href="/blog/signs-your-booking-process-costs-you-clients/">Five signs your booking process is costing you clients</a></h2><p class="sum">If booking with you takes a conversation, some people never finish it. Here&#x27;s how to tell.</p></li>
     <li class="post"><p class="k">Welcome</p><h2><a href="/blog/welcome-to-building-with-capri/">Welcome to Building with Capri</a></h2><p class="sum">A new blog for small business owners. Every Wednesday: one problem, why it happens, and a simple way to fix it.</p></li>
   </ul>
+
+  <style>.post[data-publish]{display:none}</style>
+  <script>
+  (function(){var d=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date());
+  document.querySelectorAll('.post[data-publish]').forEach(function(li){if(li.getAttribute('data-publish')<=d)li.style.display='block';});})();
+  </script>
 
   <footer class="foot">
     <nav class="links"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/work/">All my work</a><a href="/care/">Care plans</a><a href="/salons/">Salons</a><a href="/privacy/">Privacy</a><a href="/tos/">Terms</a></nav>
