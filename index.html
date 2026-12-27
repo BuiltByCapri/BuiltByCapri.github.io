@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Built by Capri · Websites, booking and business tools in Miami</title>
-<meta name="description" content="Capri helps small businesses solve big problems, and builds the fix end to end: websites, online booking, payments and the tools behind them. Based in Miami.">
+<meta name="description" content="A business solutions and custom technology studio in Miami. We build the websites, software and systems that fix what's hardest about your business, for solo owners and whole teams.">
 <link rel="canonical" href="https://builtbycapri.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Built by Capri">
 <meta property="og:url" content="https://builtbycapri.com/">
 <meta property="og:title" content="Built by Capri · Small business? Big problems?">
-<meta property="og:description" content="Tell me what's hardest about running yours, and I'll build the thing that fixes it. Websites, booking, payments and tools, from Miami.">
+<meta property="og:description" content="Tell us what's hardest about your business, and we'll build the system that fixes it. Websites, software and AI tools, from Miami.">
 <meta property="og:image" content="https://builtbycapri.com/og-emerald.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -228,11 +228,11 @@ textarea:focus,input:focus{outline:none;border-color:rgba(217,181,110,.6);box-sh
 .topnav a{position:relative;padding:.3rem 0}
 .topnav a[aria-current]{color:var(--text)!important}
 .topnav a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:-.15rem;height:2px;border-radius:2px;background:#C9A45C}
-@media (max-width:560px){.topnav{gap:1rem}.topnav a[href="/"]{display:none}}
+@media (max-width:560px){.topnav{gap:1rem}.topnav a[href="/"]{display:none}}@media (max-width:460px){.topnav a[href="/blog/"]:not([aria-current]){display:none}}
 
 /* Situation cards */
 .s .q{color:#E8C987;font-size:16px;line-height:1.45;margin:0 0 .7rem}
-.me-btn{margin-top:auto;align-self:flex-start;font:700 14px var(--sans);color:var(--text);background:transparent;border:1px solid var(--line);border-radius:99px;padding:.55rem 1rem;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.me-btn{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;margin-top:auto;align-self:flex-start;font:700 14px var(--sans);color:var(--text);background:transparent;border:1px solid var(--line);border-radius:99px;padding:.55rem 1rem;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
 .s > p:not(.q){margin-bottom:1.2rem}
 @media (hover:hover){.me-btn:hover{border-color:rgba(232,201,135,.75)}}
 .s.lit .me-btn{background:linear-gradient(180deg,#FBF4E6,#E8DCC4);color:#14110C;border-color:transparent}
@@ -261,7 +261,7 @@ textarea:focus,input:focus{outline:none;border-color:rgba(217,181,110,.6);box-sh
 .planbar b{font:800 18px var(--sans);margin-left:auto}
 .planbar em{font:700 13px var(--sans);font-style:normal;background:#14110C;color:#F3EBDD;border-radius:99px;padding:.35rem .8rem}
 @media (min-width:761px){.planbar{display:none!important}}
-@media (max-width:760px){.foot{padding-bottom:7rem}}
+@media (max-width:760px){}
 
 .me{text-align:center;font:500 clamp(18px,2.2vw,21px)/1.55 var(--sans);color:var(--dim);max-width:36rem;margin:2rem auto 0;padding-top:2.4rem;border-top:1px solid var(--line)}
 .me span{color:var(--text)}
@@ -307,7 +307,7 @@ textarea:focus,input:focus{outline:none;border-color:rgba(217,181,110,.6);box-sh
   .ic{width:38px;height:38px;border-radius:11px}.ic svg{width:20px;height:20px}
   #cards .s .q{font-size:19px;margin-bottom:.5rem}
   #cards .s > p:not(.q){font-size:15px;margin-bottom:1rem}
-  #cards .me-btn{font-size:13px;padding:.45rem .9rem}
+  #cards .me-btn{font-size:13px;padding:.45rem .9rem;min-height:44px}
 }
 
 /* Work: its own emerald band, big screens in a browser frame */
@@ -421,444 +421,158 @@ textarea:focus,input:focus{outline:none;border-color:rgba(217,181,110,.6);box-sh
 @media (max-width:760px){.roi{grid-template-columns:1fr;padding:1.8rem 1.4rem;gap:1.4rem}.roi ul{columns:1}.pitch p{font-size:17px}}
 .tier-tag{margin:.45rem 0 0;color:#E2C383;font-size:15.5px;line-height:1.4;font-weight:500}
 /* Quick questions: the ad and "Tell me" open straight onto these, one per screen. */
-.qz{display:none;position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
-.qz-on .qz{display:block}.qz-on,.qz-on body{overflow:hidden}
-.qz::before{content:"";position:fixed;left:-30vmax;top:-40vmax;width:80vmax;height:80vmax;border-radius:50%;background:#0E6B47;filter:blur(100px);opacity:.34;pointer-events:none}
-.qz-in{position:relative;max-width:34rem;min-height:100%;margin:0 auto;padding:0 20px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
-.qz-top{display:flex;align-items:center;justify-content:space-between;height:64px;flex:none}
-.qz-top img{display:block;height:42px;width:auto}
-.qz-x,.qz-back{font:600 15px var(--sans);color:var(--dim);background:none;border:0;padding:10px 0;min-width:44px;min-height:44px;cursor:pointer}
-.qz-x{text-align:right}.qz-back{text-align:left;align-self:flex-start;margin-top:4px}
-.qz-x:hover,.qz-back:hover{color:var(--text)}
-.qz-bar{height:3px;border-radius:3px;background:rgba(217,181,110,.2);overflow:hidden;flex:none}
-.qz-bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:3px;transition:width .5s var(--ease)}
-.qz-step{padding:6px 0 8px;animation:qzin .4s var(--ease)}
-@keyframes qzin{from{opacity:0;transform:translateX(18px)}}
-.qz h2{font:700 clamp(30px,8vw,46px)/1.08 var(--sans);letter-spacing:-.04em;margin:0 0 1.2rem;text-align:left;outline:0;text-wrap:balance;overflow-wrap:anywhere}
-.qz-sub{color:var(--dim);margin:-.6rem 0 1.2rem;font-size:17px}
-.qz-opts{display:grid;gap:8px}
-@media (min-width:700px){.qz-step{padding-top:5vh}}
-.qz-o{width:100%;text-align:left;font:600 17.5px/1.3 var(--sans);letter-spacing:-.01em;color:var(--text);background:rgba(14,107,71,.12);border:1px solid var(--line);border-radius:16px;padding:12px 18px;min-height:50px;cursor:pointer;transition:border-color .2s,background .2s}
-@media (hover:hover){.qz-o:hover{border-color:#E8C987}}
-.qz-o.on{background:#F3EBDD;color:#14110C;border-color:#F3EBDD}
-.qz-form{display:grid;gap:12px}
-.qz-form input[type=text],.qz-form input[type=tel],.qz-form input[type=email],.qz-form textarea{width:100%;font:500 17px var(--sans);color:var(--text);background:rgba(14,107,71,.12);border:1px solid var(--line);border-radius:16px;padding:16px 18px;min-height:56px}
-.qz-form :is(input,textarea)::placeholder{color:var(--dim)}
-.qz-form textarea{resize:vertical;line-height:1.4}
-.qz :is(button,input,textarea,a):focus-visible{outline:2px solid #E8C987;outline-offset:2px}
-.qz-form .btn,.qz-done .btn{width:100%;text-align:center;justify-content:center}
-.qz-note{color:var(--dim);font-size:15px;margin:0;min-height:1.4em}
-.qz-note.bad{color:#F0B79A}
-.qz-price{border:1px solid var(--line);border-radius:24px;padding:22px;margin:0 0 1.2rem}
-.qz-price h3{font:700 21px/1.2 var(--sans);letter-spacing:-.025em;margin:0 0 .25rem}
-.qz-price p{margin:0;color:var(--dim);font-size:16px}
-.qz-price dl{margin:1.1rem 0 1rem;display:grid;gap:.5rem;border-top:1px solid var(--line);padding-top:1rem}
-.qz-price dl div{display:flex;justify-content:space-between;align-items:baseline}
-.qz-price dt{color:var(--dim)}.qz-price dd{margin:0;font:700 24px var(--sans);letter-spacing:-.03em;color:#E8C987}
-.qz-price .fine{font-size:14.5px}
-.qz-terms{margin:1.2rem 0 0;color:var(--dim);font-size:14.5px}.qz-terms a{color:#E8C987}
-.qz-done .qz-look{display:block;width:100%;text-align:center;font:600 16px var(--sans);color:var(--dim);background:none;border:0;padding:16px;cursor:pointer}
-@media (prefers-reduced-motion:reduce){.qz-step{animation:none}.qz-bar i{transition:none}}
+/* Layout pass 12/26: left-aligned, brighter text, a work grid with one lead project */
+:root{--dim:#C8C0B1}
+.hero{text-align:left}
+.hero .lead{margin-left:0}
+.me{text-align:left;max-width:40rem;margin-left:0}
+.hero-cta{margin-top:2.2rem}
+.sec,.pitch{text-align:left;margin-left:0}
+.what,.commit{text-align:left;margin-left:0}
+.allw{text-align:left}
+@media (max-width:560px){.swap{text-align:left}}
+.meta p:last-child{color:#D2CABB}
+.projects{grid-template-columns:repeat(6,1fr);gap:3.2rem 2rem}
+.proj{grid-column:span 2}
+.proj:nth-child(1){grid-column:1/-1;display:grid;grid-template-columns:1.7fr 1fr;gap:2.6rem;align-items:center}
+.proj:nth-child(2),.proj:nth-child(3){grid-column:span 3}
+.proj:nth-child(1) .meta h3{font-size:clamp(32px,3.4vw,44px)}
+.proj:nth-child(1) .meta p:last-child{font-size:18px}
+.chrome{display:none}
+.frame{border-radius:12px;border-color:rgba(217,181,110,.2);box-shadow:0 30px 60px -36px rgba(0,0,0,.85)}
+.proj:not(:nth-child(1)) .meta h3{font-size:24px}
+@media (max-width:900px){.proj:nth-child(1){grid-template-columns:1fr;gap:0}.proj,.proj:nth-child(2),.proj:nth-child(3){grid-column:span 3}}
+@media (max-width:760px){.projects{grid-template-columns:1fr}.proj,.proj:nth-child(2),.proj:nth-child(3){grid-column:auto}}
+/* Homepage rebuild 12/26: five sections, two client sizes */
+.hero{padding:clamp(4rem,12vw,8rem) 0 4rem}
+.hero .lead{max-width:38rem;color:var(--text);opacity:.86}
+.hero-acts{display:flex;align-items:center;gap:1.6rem;flex-wrap:wrap;margin-top:2.2rem}
+.ghost-link{color:#E8C987;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(232,201,135,.5);padding:.6rem 0 .15rem;min-height:44px;display:inline-flex;align-items:flex-end}
+.sizes{padding:2rem 0 6rem;border-top:1px solid var(--line)}
+.sizes h2{font:700 clamp(30px,4.4vw,48px)/1.08 var(--sans);letter-spacing:-.04em;margin:3.5rem 0 2.4rem;max-width:40rem}
+.size-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
+.size{padding:2rem 2.4rem 2.2rem 0}
+.size+.size{padding-left:2.4rem;border-left:1px solid var(--line)}
+.size h3{font:700 clamp(21px,2vw,25px)/1.25 var(--sans);letter-spacing:-.025em;margin:0 0 .8rem}
+.size p{margin:0;color:var(--dim);font-size:17px;line-height:1.55;max-width:30rem}
+.size .from{margin-top:1.4rem;color:var(--text);font-size:15px}
+.size .from b{color:#E8C987}
+.size-link{margin:1.6rem 0 0}
+.size-link a{color:#E8C987;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(232,201,135,.5);padding-bottom:.15rem}
+.band{margin-top:0}
+.projects{grid-template-columns:repeat(3,1fr)}
+.proj,.proj:nth-child(2),.proj:nth-child(3){grid-column:span 1}
+.proj:nth-child(1){grid-column:1/-1}
+.pq{margin:1.6rem 0 0;padding:1.2rem 0 0;border-top:1px solid rgba(217,181,110,.3)}
+.pq p{font:500 17px/1.5 var(--sans);color:var(--text);margin:0}
+.pq cite{display:block;margin-top:.7rem;font:600 14px var(--sans);font-style:normal;color:#E8C987}
+.close{text-align:left;padding:6rem 0 3rem}
+.close .sub{margin-left:0;max-width:34rem}
+@media (max-width:900px){.proj,.proj:nth-child(2),.proj:nth-child(3){grid-column:1/-1}.projects{grid-template-columns:1fr}}
+@media (max-width:760px){.size-grid{grid-template-columns:1fr}.size{padding:1.8rem 0}.size+.size{padding-left:0;border-left:0;border-top:1px solid var(--line)}.sizes{padding-bottom:4.5rem}}
+
+.close .big{font-size:clamp(36px,5.6vw,64px);max-width:44rem}
+.band .sec p{max-width:40rem}
+.foot{text-align:left}.foot .links{justify-content:flex-start}
+
+
+/* A11y pass 12/26: motion stops, 3:1 control borders, 44px targets, visible focus */
+.grad{animation-iteration-count:1!important}
+.btn::after{animation-iteration-count:2!important}
+.aura i{animation:none!important}
+input,textarea,select,.stage,.chip,.go,.opt,.fbtn,.filter button,.filters button{border-color:rgba(217,181,110,.62)!important}
+input:focus-visible,textarea:focus-visible,select:focus-visible,.stage:focus-visible{outline:2px solid #E8C987!important;outline-offset:2px}
+.topnav a{display:inline-flex;align-items:center;min-height:44px}
+.links a,.foot small a{display:inline-flex;align-items:center;min-height:44px}
+.go,.chip{min-height:44px}
+.skip:focus{padding:14px 18px!important}
+.filters button{min-height:44px}
 </style>
-<script>if(location.hash==="#plan"||(history.state&&history.state.qz))document.documentElement.classList.add("qz-on");window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
+<script>if(location.hash==="#plan"||location.hash==="#build")location.replace("/start/"+location.search);if(location.hash==="#launch"||location.hash==="#partner")location.replace("/pricing/");window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <!-- Meta Pixel Code --><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('set', 'autoConfig', false, '1036106722125920'); fbq('init', '1036106722125920'); fbq('track', 'PageView');</script><noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1036106722125920&ev=PageView&noscript=1"/></noscript><!-- End Meta Pixel Code -->
 </head>
 <body>
 <style>.skip{position:absolute;left:-9999px;top:0;z-index:9999}.skip:focus{left:16px;top:16px;background:#FBF4E6;color:#14110C;padding:10px 16px;border-radius:8px;font:600 15px system-ui,sans-serif;text-decoration:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.foot small a{text-decoration:underline;text-underline-offset:3px}</style><a class="skip" href="#main">Skip to content</a>
-<div class="qz" id="qz" role="dialog" aria-modal="true" aria-label="A few quick questions"><div class="qz-in">
-  <div class="qz-top"><img src="/builtbycapri-logo.png" alt="Built by Capri" width="300" height="128"><button type="button" class="qz-x" id="qzX">Close</button></div>
-  <div class="qz-bar"><i id="qzBar"></i></div>
-  <button type="button" class="qz-back" id="qzBack">Back</button>
-  <div id="qzStage"></div>
-</div></div>
-<script>
-// Quick questions. Answers point to one of the plan builder's starting points, so prices live in one place (START).
-(() => {
-  const root = document.documentElement, stage = document.getElementById("qzStage"), qz = document.getElementById("qz");
-  // Two screens: the problem the ad named, then where to send the plan. Business type and stage come up on the call.
-  const OTHER = "Something else";
-  // Each ad links with its own utm_campaign, so leads and analytics say which ad brought them, and the tax ad gets a tax answer first.
-  const AD = (new URLSearchParams(location.search).get("utm_campaign") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 20);
-  const HARD = { ...(AD === "tax" ? { "I don't know what my business owes until tax time": "numbers" } : {}), "I take bookings in my DMs": "booking", "I chase people to pay me": "auto", "I do the same tasks every day": "auto",
-    "It's all in my head or a spreadsheet": "custom", "I need a website, or a better one": "site", "I want to sell online": "store",
-    "I'm just getting started": "launch", [OTHER]: null };
-  const a = {}; let at = "hard", sent = false, busy = false, sending = false;
-  // Answers stay in this tab only, so a reload or coming back from the booking page picks up where they left off.
-  const keep = () => { try { sessionStorage.setItem("qz", JSON.stringify({ a, sent })); } catch {} };
-  const wipe = () => { for (const k in a) delete a[k]; sent = false; try { sessionStorage.removeItem("qz"); } catch {} };
-
-  const path = () => ["hard", "reach"];
-  const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  // Step names only. Nothing anyone types or their contact details go to analytics.
-  const track = (step) => { window.va("event", { name: "Quick questions", data: { step, ad: AD || "none" } }); window.fbq && fbq("trackCustom", "QuickQuestions", { step, ad: AD || "none" }); };
-  const opts = (list, on) => `<div class="qz-opts">${list.map((o) => `<button type="button" class="qz-o${o === on ? " on" : ""}" aria-pressed="${o === on}" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
-
-  const VIEWS = {
-    hard: () => `<h2 tabindex="-1">What's taking up most of your time?</h2><p class="qz-sub">Pick the closest one.</p>${opts(Object.keys(HARD), a.hard)}`,
-    other: () => `<h2 tabindex="-1">Tell me what's going on.</h2><form class="qz-form" id="qzOther"><input type="text" name="own" maxlength="190" required aria-label="What's going on" placeholder="A few words is fine" value="${esc(a.own || "")}"><button class="btn" type="submit">Next</button></form>`,
-    reach: () => `<h2 tabindex="-1">Where should I send your plan?</h2><p class="qz-sub">I'll reach out within a day with your plan. You'll see your starting price right after this.</p>
-      <form class="qz-form" id="qzReach" novalidate><input name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-      <p class="qz-note" id="qzNote" role="status">Phone or email, either one works.</p>
-      <input type="text" name="name" required autocomplete="name" aria-describedby="qzNote" aria-label="Your name" placeholder="Your name" value="${esc(a.name || "")}">
-      <input type="tel" name="phone" autocomplete="tel" aria-describedby="qzNote" aria-label="Phone" placeholder="Phone" value="${esc(a.phone || "")}">
-      <input type="email" name="email" autocomplete="email" aria-describedby="qzNote" aria-label="Email" placeholder="Email" value="${esc(a.email || "")}">
-      <textarea name="notes" rows="3" maxlength="1000" aria-label="Anything you want me to know, optional" placeholder="Anything you want me to know? (optional)">${esc(a.notes || "")}</textarea>
-      <button class="btn" type="submit">See my starting price</button></form>`,
-    done: () => { const k = startFor(), s = START[k], blue = k === "blue";
-      return `<div class="qz-done"><h2 tabindex="-1">Got it, ${esc(a.name.split(" ")[0])}.</h2><p class="qz-sub">I'll reach out within a day. Here's where something like this starts.</p>
-      <div class="qz-price"><h3>${blue ? "Business Blueprint" : s.name}</h3><p>${blue ? "We map what you need and you leave with a written plan." : s.note + "."}</p>
-      <dl><div><dt>Setup</dt><dd>${range(s.setup, s.plus)}</dd></div>${s.mo[1] ? `<div><dt>Monthly</dt><dd>${range(s.mo, s.plus)}</dd></div>` : ""}</dl>
-      <p class="fine">${blue ? "No monthly fee. If you hire me to build it, the $199 comes off your build." : k === "launch" ? "Launch pricing, in exchange for a review and permission to feature your site. Anything you add is priced on our call." : "This is a base price. Your final price depends on what you actually need. We settle it on a free call, and you get it in writing before anything starts."}</p></div>
-      <a class="btn" href="/book/">Book a free call now</a>
-      <p class="qz-terms">${blue ? "" : "The monthly covers your license, hosting, maintenance and support, with a 12 month minimum. Half the setup is due to start and the rest at launch." + (s.setup[1] >= 500 ? " Setups of $500 or more can be spread over three months for 10% more." : "")} <a href="/payments/">How payment works</a></p>
-      <button type="button" class="qz-look" id="qzLook">Look around the site</button></div>`; },
-  };
-
-  function startFor() {
-    if (a.hard !== OTHER) return HARD[a.hard];
-    if (UNSURE.test(a.own || "")) return "blue";
-    const keys = WORDS.filter(([re]) => re.test(a.own || "")).map(([, k]) => k);
-    return PRIORITY.find((k) => keys.includes(k)) || "blue";
-  }
-  // The furthest step their answers allow, so an old history entry never opens a screen with nothing behind it.
-  function valid(step) {
-    if (step === "hard" || !a.hard || !(a.hard in HARD)) return "hard";
-    if (a.hard === OTHER && (step === "other" || !a.own)) return "other";
-    return step === "done" && sent ? "done" : "reach";
-  }
-  function show(step) {
-    at = step; keep();
-    const p = path(), i = p.indexOf(step === "other" ? "hard" : step);
-    stage.innerHTML = `<div class="qz-step">${VIEWS[step]()}</div>`;
-    document.getElementById("qzBar").style.width = (step === "done" ? 100 : ((i + (step === "other" ? 1.5 : 1)) / (p.length + 1)) * 100) + "%";
-    document.getElementById("qzBack").style.visibility = step === "hard" || step === "done" ? "hidden" : "";
-    qz.scrollTop = 0;
-    if (step !== "hard") stage.querySelector("h2").focus({ preventScroll: true });
-    track(step);
-  }
-  const go = (step) => { history.pushState({ qz: step }, ""); show(step); };
-  const after = (step) => { const p = path(); return p[p.indexOf(step) + 1]; };
-  // Everything behind the questions is out of reach for keyboards and screen readers while they're open.
-  const shut = (on) => document.querySelectorAll("body > :not(.qz):not(script)").forEach((el) => { el.inert = on; });
-  function open() { root.classList.add("qz-on"); shut(true); show("hard"); }
-  function close() { root.classList.remove("qz-on"); shut(false); const cta = document.querySelector(".hero-cta"); if (cta) cta.focus({ preventScroll: true }); }
-  window.openQuestions = () => { if (sent) wipe(); history.pushState({ qz: "hard" }, ""); open(); document.getElementById("qzX").focus({ preventScroll: true }); };
-
-  stage.addEventListener("click", (e) => {
-    if (e.target.closest("#qzLook")) return leave();
-    const b = e.target.closest(".qz-o"); if (!b || busy) return;
-    const v = b.dataset.o, step = at;
-    a[step] = v;
-    stage.querySelectorAll(".qz-o").forEach((o) => { o.classList.toggle("on", o === b); o.setAttribute("aria-pressed", o === b); });
-    // Taps stay off until the next question has been up a moment, so a double tap can't answer it.
-    busy = true;
-    setTimeout(() => { if (at === step && root.classList.contains("qz-on")) go(step === "hard" && v === OTHER ? "other" : after(step)); setTimeout(() => { busy = false; }, 320); }, 180);
-  });
-  stage.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const f = new FormData(e.target);
-    if (e.target.id === "qzOther") { a.own = f.get("own").trim(); if (a.own) go(after("hard")); return; }
-    if (sending) return;
-    const note = document.getElementById("qzNote"), btn = e.target.querySelector(".btn");
-    const say = (t, bad) => { note.textContent = t; note.classList.toggle("bad", !!bad); };
-    const wrong = (field, t) => { say(t, true); const el = e.target.elements[field]; el.setAttribute("aria-invalid", "true"); el.focus({ preventScroll: true }); note.scrollIntoView({ block: "start" }); };
-    e.target.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
-    ["name", "phone", "email", "notes"].forEach((k) => { a[k] = f.get(k).trim(); });
-    if (!a.name) return wrong("name", "Add your name so I know who I'm talking to.");
-    if (a.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email)) return wrong("email", "That email doesn't look right.");
-    if (!a.email && a.phone.replace(/\D/g, "").length < 7) return wrong("phone", a.phone ? "That phone number looks short." : "Add a phone number or an email so I can reach you.");
-    const k = startFor(), s = START[k];
-    const price = `${range(s.setup, s.plus)} to start${s.mo[1] ? `, then ${range(s.mo, s.plus)} a month` : ""}`;
-    const lock = (on) => { sending = on; btn.disabled = on; ["qzBack", "qzX"].forEach((id) => { document.getElementById(id).disabled = on; }); };
-    lock(true); say("Sending..."); btn.textContent = "Sending...";
-    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 15000);
-    try {
-      const r = await fetch("/api/contact", { signal: stop.signal, method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({
-        name: a.name, phone: a.phone, email: a.email, project: a.notes, problems: [a.hard === OTHER ? a.own : a.hard],
-        services: [`${k === "blue" ? "Business Blueprint" : s.name}: ${price}`], estimate: range(s.setup, s.plus), company_site: f.get("company_site"), source: AD ? `Quick questions, ${AD} ad` : "Quick questions" }) });
-      const out = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(out.error || "That didn't send. Try again in a minute.");
-      sent = true; lock(false); window.fbq && fbq("track", "Lead", { content_name: "Quick questions", ad: AD || "none" });
-      go("done");
-    } catch (err) { lock(false); btn.textContent = "See my starting price"; say(err instanceof TypeError || err.name === "AbortError" ? "That didn't send. Check your connection and try again." : err.message, true); note.scrollIntoView({ block: "start" }); } finally { clearTimeout(timer); }
-  });
-  function leave() { if (sending) return; close(); history.pushState(null, "", location.pathname + location.search); scrollTo({ top: 0, behavior: "instant" }); }
-  document.getElementById("qzX").onclick = leave;
-  document.getElementById("qzBack").onclick = () => history.back();
-  addEventListener("keydown", (e) => { if (e.key === "Escape" && root.classList.contains("qz-on")) leave(); });
-  addEventListener("popstate", (e) => {
-    const step = e.state && e.state.qz;
-    // Nothing moves while a message is on its way.
-    if (sending) return history.pushState({ qz: "reach" }, "");
-    if (step && sent && step !== "done") history.replaceState(null, "");
-    if (!step || (sent && step !== "done")) return root.classList.contains("qz-on") && close();
-    if (!root.classList.contains("qz-on")) { root.classList.add("qz-on"); shut(true); }
-    show(valid(step));
-  });
-  // A fresh visit shows question one right away. Coming back waits for the prices further down the page.
-  const back = history.state && history.state.qz;
-  if (back) {
-    try { const old = JSON.parse(sessionStorage.getItem("qz")) || {}; Object.assign(a, old.a); sent = !!old.sent; } catch {}
-  } else if (root.classList.contains("qz-on")) { wipe(); history.replaceState({ qz: "hard" }, ""); show("hard"); }
-  window.startQuestions = () => {
-    if (back && !(sent && back !== "done")) { const step = valid(back); history.replaceState({ qz: step }, ""); show(step); }
-    else if (back) { root.classList.remove("qz-on"); history.replaceState(null, ""); }
-    shut(root.classList.contains("qz-on"));
-  };
-})();
-</script>
 <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <header class="top"><div class="wrap">
-  <a class="brand" href="https://builtbycapri.com"><img src="/builtbycapri-logo.png" alt="Built by Capri" width="300" height="128"></a>
-  <nav class="topnav" aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/work/">Work</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+  <a class="brand" href="/"><img src="/builtbycapri-logo.png" alt="Built by Capri" width="300" height="128"></a>
+  <nav class="topnav" aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/work/">Work</a><a href="/pricing/">Pricing</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
 </div></header>
 
 <main id="main">
 <div class="wrap">
   <section class="hero">
-    <p class="eyebrow">Capri · Miami</p>
-    <h1>What's hardest<br>about your <span class="swap" id="swap"><span>business?</span></span></h1>
-    <a class="btn hero-cta" href="#plan">Tell me</a>
+    <h1><span class="sr-only">What's hardest about your business?</span><span aria-hidden="true">What's hardest<br>about your <span class="swap" id="swap"><span>business?</span></span></span></h1>
+    <p class="lead">We build the websites, software and systems that help fix it. For people working on their own and companies with whole teams.</p>
+    <div class="hero-acts"><a class="btn" href="/start/">Start here</a><a class="ghost-link" href="#work">See our work</a></div>
   </section>
 
-  <p class="me">I'm Capri. I help entrepreneurs and small business owners turn ideas, challenges, and messy processes into solutions that actually work. <span>From business setup to custom technology, I'll help you figure out what you need and build it.</span> <a class="more" href="/about/">More about me</a></p>
-
-  <section class="svc" id="plan">
-    <div class="sec reveal"><h2>Sound familiar?</h2><p>Tap the one that sounds like you.</p></div>
-    <div class="grid" id="cards">
-      <div class="s reveal" data-line="start"><div class="s-top"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12c0-4.4 3-7 7.5-7 0 4.4-3 7-7.5 7Z"/><path d="M12 14.5C12 11 9.8 9 6 9c0 3.5 2.2 5.5 6 5.5Z"/></svg></span><h3>The Starting Point</h3></div><p class="q">"I have an idea, but need help getting started."</p><p>The right foundation, tools, and next steps.</p><button type="button" class="me-btn" data-chip="I'm just starting out" data-line="start">That's me</button></div>
-      <div class="s reveal" data-line="manual"><div class="s-top"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5c2.2 0 2.8 4 5 4s2.8-4 5-4 2.8 4 5 4h3"/><path d="M3 17h18"/><path d="m18 14 3 3-3 3"/></svg></span><h3>The Growing Pains</h3></div><p class="q">"My business is running, but things are getting messy."</p><p>Systems that replace the spreadsheets, DMs, and follow-ups.</p><button type="button" class="me-btn" data-chip="I do the same tasks every day" data-line="manual">That's me</button></div>
-      <div class="s reveal" data-line="customers"><div class="s-top"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg></span><h3>The Customer Experience</h3></div><p class="q">"I need customers to find, book, and pay me more easily."</p><p>Websites, booking, and payments that bring them back.</p><button type="button" class="me-btn" data-chip="I take bookings in my DMs" data-line="customers">That's me</button></div>
-      <div class="s reveal" data-line="grow"><div class="s-top"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5h16"/><path d="M7 17v-3.5M12 17v-7M17 17V6"/><path d="m14 6 3-3 3 3"/></svg></span><h3>The Next Level</h3></div><p class="q">"My business is growing, and I need better systems."</p><p>Dashboards, automations, and custom tools.</p><button type="button" class="me-btn" data-chip="It's all in my head or a spreadsheet" data-line="grow">That's me</button></div>
-      <div class="s reveal" data-line="idea"><div class="s-top"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.8 10.6c.8.7 1.3 1.5 1.3 2.4h5c0-.9.5-1.7 1.3-2.4A6 6 0 0 0 12 3Z"/></svg></span><h3>The Big Idea</h3></div><p class="q">"I have an idea for a tool or app I want to bring to life."</p><p>An app, platform, or AI-powered solution, built for real.</p><button type="button" class="me-btn" data-chip="I have an idea for an app" data-line="idea">That's me</button></div>
-    </div>
-    <button type="button" class="diy reveal" id="diy">Or build your solution step by step</button>
-    <div class="plan" id="planBox">
-      <div class="pick" id="pick" hidden>
-        <p class="step-h"><span>1</span>What's going on?</p>
-        <div class="chips" id="chips">
-          <button type="button" class="chip" data-k="booking" data-line="customers">I take bookings in my DMs</button>
-          <button type="button" class="chip" data-k="auto" data-line="manual">I chase people to pay me</button>
-          <button type="button" class="chip" data-k="site" data-line="customers">I don't have a website</button>
-          <button type="button" class="chip" data-k="site" data-line="customers">My website looks dated</button>
-          <button type="button" class="chip" data-k="store" data-line="customers">I want to sell online</button>
-          <button type="button" class="chip" data-k="launch" data-line="start">I'm just starting out</button>
-          <button type="button" class="chip" data-k="auto" data-line="manual">I do the same tasks every day</button>
-          <button type="button" class="chip" data-k="auto" data-line="customers">Clients don't come back</button>
-          <button type="button" class="chip" data-k="portal" data-line="grow">Clients keep asking me for updates</button>
-          <button type="button" class="chip" data-k="custom" data-line="grow">It's all in my head or a spreadsheet</button>
-          <button type="button" class="chip" data-k="fund" data-line="grow">I want business funding</button>
-          <button type="button" class="chip" data-k="custom" data-line="idea">I have an idea for an app</button>
-        </div>
-        <form class="own" id="own" autocomplete="off">
-          <input id="ownText" placeholder="Or type it: &quot;my shop has no way to order online&quot;" aria-label="Describe your problem">
-          <button type="submit" aria-label="Add">Add</button>
-        </form>
-
-        <p class="step-h"><span>2</span>Choose your starting point</p>
-        <div class="opts" id="starts" role="group" aria-label="Starting point"></div>
-
-        <div id="featWrap" hidden>
-          <p class="step-h"><span>3</span>Choose your features</p>
-          <p class="step-note">Features shape where you land in the range. We price them together on a free call.</p>
-          <div class="chips" id="feats"></div>
-        </div>
-
-        <div id="extraWrap" hidden>
-          <p class="step-h"><span>4</span>Add optional extras</p>
-          <div class="opts" id="extras"></div>
-        </div>
+  <section class="sizes" aria-labelledby="sizes-h">
+    <h2 id="sizes-h" class="reveal">Wherever your business is, we can help.</h2>
+    <div class="size-grid">
+      <div class="size reveal">
+        <h3>Just starting, or running it yourself</h3>
+        <p>Launch your business, build a website, or set up booking and payments.</p>
+        <p class="from">Business Launch Package <b>$1,250</b></p>
       </div>
-      <div class="sheet" id="sheet" aria-live="polite" hidden>
-        <p class="sheet-h">Your plan</p>
-        <ul id="rows"><li class="empty">Tap anything and watch your plan come together.</li></ul>
-        <div class="total"><span>To start</span><b id="sum">$0</b></div>
-        <div class="total mo"><span>Monthly</span><b id="mo">$0</b></div>
-        <p class="care" id="care"></p>
-        <p class="fine" id="fine">These are base prices. Your final price depends on what you actually need. We settle it on a free call, and you get it in writing before anything starts. You pay half the setup to start and the rest at launch. <a href="/payments/">How payment works</a></p>
-        <button type="button" class="btn" id="sendPlan" disabled>Send my plan to Capri</button>
-        <form class="ask" id="ask" hidden>
-          <div id="askBody">
-            <p class="ask-h">Where should I send it?</p>
-            <input name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-            <div class="two">
-              <input name="name" placeholder="Your name" required autocomplete="name" aria-label="Your name">
-              <input name="business" placeholder="Business name" autocomplete="organization" aria-label="Business name">
-            </div>
-            <div class="two">
-              <input name="email" type="email" placeholder="Email" autocomplete="email" aria-label="Email">
-              <input name="phone" type="tel" placeholder="Phone" autocomplete="tel" aria-label="Phone">
-            </div>
-            <select name="stage" aria-label="Business stage" class="stage">
-              <option value="">Where's your business at?</option>
-              <option>Just an idea</option>
-              <option>Getting started</option>
-              <option>Up and running</option>
-              <option>Growing or expanding</option>
-            </select>
-            <textarea id="hard" name="project" placeholder="Anything else I should know? (optional)" aria-label="Anything else"></textarea>
-            <button class="btn" type="submit">Send it to Capri</button>
-            <small id="note">I read every one myself.</small>
-          </div>
-          <div class="thanks" id="thanks" aria-live="polite">
-            <h2>Got it, <span class="grad" id="who">friend</span>.</h2>
-            <p>I'll get back to you within a day. Want to talk sooner? Grab a time on my calendar.</p>
-            <a class="btn" href="/book/">Book a call</a>
-          </div>
-        </form>
+      <div class="size reveal">
+        <h3>A team, locations or departments</h3>
+        <p>Connect your systems, build client portals, and set up automations or AI assistants.</p>
+        <p class="from">Advisory from <b>$500/month</b></p>
       </div>
     </div>
-
+    <p class="size-link reveal"><a href="/pricing/">Explore services and pricing</a></p>
   </section>
-
 </div>
-
-<section class="voice reveal" aria-label="What clients said">
-  <div class="wrap">
-    <div class="quotes">
-    <blockquote>
-      <p>"The pay portal that was created for my business made receiving payments so much easier and efficient! I have less stress on me and it helps me keep track of all payments, whether they're on time or late!"</p>
-      <cite><b>Jova A.</b> Suite owner, Rent Day</cite>
-    </blockquote>
-    <blockquote>
-      <p>"This site is just so beautiful and what I envisioned and even more."</p>
-      <cite><b>Raine Bowe</b> Creator of Wondersaurs</cite>
-    </blockquote>
-    </div>
-  </div>
-</section>
 
 <section class="band" id="work">
   <div class="wrap">
-    <div class="sec reveal"><h2>Have a problem like this?<br><span class="grad">Let's solve it.</span></h2><p>Tap any of them. They all work.</p></div>
+    <div class="sec reveal"><h2>Built to solve real problems.</h2><p>From rent collection and property management to a storybook world and an AI assistant, each one starts with what the business needs.</p></div>
     <div class="projects">
-    <a class="proj reveal" href="https://rent-day-demo.vercel.app" target="_blank" rel="noreferrer">
-      <div class="frame"><div class="chrome"><i></i><i></i><i></i><span>rent-day-demo.vercel.app</span></div><img src="/work/rentday.jpg" alt="Rent Day screen" width="1280" height="800" loading="lazy"></div>
-      <div class="meta"><p class="kind">Live for a client</p><h3>Rent Day</h3><p>Rent collection for a suite owner: pay links, reminders, late fees that add themselves.</p></div>
-    </a>
-    <a class="proj reveal" href="https://eigen.beauty" target="_blank" rel="noreferrer">
-      <div class="frame"><div class="chrome"><i></i><i></i><i></i><span>eigen.beauty</span></div><img src="/work/eigen.jpg" alt="Eigen screen" width="1280" height="800" loading="lazy"></div>
-      <div class="meta"><p class="kind">My own brand</p><h3>Eigen</h3><p>A beauty brand with a scan that measures each eye on its own.</p></div>
-    </a>
-    <a class="proj reveal" href="/salons/">
-      <div class="frame"><div class="chrome"><i></i><i></i><i></i><span>builtbycapri.com/salons</span></div><img src="/work/casaluz.jpg" alt="Casa Luz screen" width="1280" height="800" loading="lazy"></div>
-      <div class="meta"><p class="kind">Sample salon site</p><h3>Casa Luz</h3><p>Booking, group bookings, deposits and texts that bring clients back.</p></div>
+    <a class="proj reveal" href="https://nochase-demo.vercel.app" target="_blank" rel="noreferrer">
+      <div class="frame"><img src="/work/nochase.jpg" alt="" width="1280" height="800" loading="lazy"></div>
+      <div class="meta"><p class="kind">Live for a client</p><h3>NoChase</h3><p>Rent collection for a suite owner: pay links, reminders, late fees that add themselves.</p>
+        <blockquote class="pq"><p>"The pay portal that was created for my business made receiving payments so much easier and efficient! I have less stress on me and it helps me keep track of all payments, whether they're on time or late!"</p><cite>Jova A., suite owner</cite></blockquote></div>
     </a>
     <a class="proj reveal" href="https://porch-light-demo.vercel.app" target="_blank" rel="noreferrer">
-      <div class="frame"><div class="chrome"><i></i><i></i><i></i><span>porch-light-demo.vercel.app</span></div><img src="/work/porch-light.jpg" alt="Porch Light screen" width="1280" height="800" loading="lazy"></div>
-      <div class="meta"><p class="kind">Sample landlord app</p><h3>Porch Light</h3><p>Move-in quotes, repair tracking residents can follow, and owner payouts with an income log.</p></div>
-    </a>
-    <a class="proj reveal" href="https://wondersaurs.com" target="_blank" rel="noreferrer">
-      <div class="frame"><div class="chrome"><i></i><i></i><i></i><span>wondersaurs.com</span></div><img src="/work/wondersaurs.jpg" alt="Wondersaurs screen" width="1280" height="800" loading="lazy"></div>
-      <div class="meta"><p class="kind">Live for a client</p><h3>Wondersaurs</h3><p>A storybook site for a children's author.</p></div>
+      <div class="frame"><img src="/work/porch-light.jpg" alt="" width="1280" height="800" loading="lazy"></div>
+      <div class="meta"><p class="kind">Sample property manager app</p><h3>Porch Light</h3><p>Move-in quotes, repair tracking residents can follow, and owner payouts with an income log.</p></div>
     </a>
     <a class="proj reveal" href="/work/">
-      <div class="frame"><div class="chrome"><i></i><i></i><i></i><span>builtbycapri.com/work</span></div><img src="/work/aria.jpg" alt="Aria screen" width="1280" height="800" loading="lazy"></div>
-      <div class="meta"><p class="kind">AI agent</p><h3>Aria</h3><p>An executive assistant agent, with a person making the judgment calls.</p></div>
+      <div class="frame"><img src="/work/aria.jpg" alt="" width="1280" height="800" loading="lazy"></div>
+      <div class="meta"><p class="kind">AI agent</p><h3>Aria</h3><p>An executive assistant agent for a CEO, with a person making the judgment calls.</p></div>
+    </a>
+    <a class="proj reveal" href="https://wondersaurs.com" target="_blank" rel="noreferrer">
+      <div class="frame"><img src="/work/wondersaurs.jpg" alt="" width="1280" height="800" loading="lazy"></div>
+      <div class="meta"><p class="kind">Live for a client</p><h3>Wondersaurs</h3><p>A storybook site for a children's author.</p></div>
     </a>
     </div>
-    <p class="allw reveal"><a href="/work/">See all my work</a></p>
+    <p class="allw reveal"><a href="/work/">See our work</a></p>
   </div>
 </section>
 
-<section class="offer" id="launch">
-  <div class="wrap offer-in reveal">
-    <div class="offer-l">
-      <h2>Business Launch Package</h2>
-      <p class="offer-sub">Everything you need to get your business ready to open, built alongside you.</p>
-      <p class="offer-price"><b>$1,250</b><span>A $1,850 value</span></p>
-      <p class="offer-fine">Launch pricing, in exchange for a review and permission to feature your site. Plus $100 a month for the website license and care plan.</p>
-      <a class="btn dark" href="#plan" id="takeLaunch">Start with this package</a>
-    </div>
-    <ul class="offer-list">
-      <li><span>Business discovery and planning</span><em>$150</em></li>
-      <li><span>Name and domain research</span><em>$75</em></li>
-      <li><span>Service and pricing review</span><em>$200</em></li>
-      <li><span>Logo design</span><em>$300</em></li>
-      <li><span>Website, with booking or contact set up</span><em>$650</em></li>
-      <li><span>Business number setup assistance</span><em>$125</em></li>
-      <li><span>Business registration guidance</span><em>$175</em></li>
-      <li><span>Google Business Profile</span><em>$75</em></li>
-      <li><span>Launch content and share graphic</span><em>$100</em></li>
-      <li class="sumrow"><span>Total value</span><em>$1,850</em></li>
-    </ul>
-  </div>
-</section>
-
-<section class="partner" id="partner">
-  <div class="wrap">
-    <div class="pitch reveal">
-      <h2>Bring me your problem.</h2>
-      <p>I help businesses identify what's holding them back, figure out what needs to change, and put the right solutions into action.</p>
-      <p>From business consulting and operational strategy to custom software, automation, and ongoing support, you won't have to coordinate multiple people to move your business forward.</p>
-      <p class="have"><span class="grad">You'll have Capri.</span></p>
-      <p class="pillars">Strategy · Development · Ongoing Support</p>
-    </div>
-    <div class="tiers reveal">
-      <div class="tier">
-        <h3>Advisory</h3>
-        <p class="tier-tag">Strategy and accountability. We decide what to change, and I keep you on track.</p>
-        <p class="tier-price"><b>$500</b><span>/ month</span></p>
-        <ul>
-          <li>One strategy session per month (up to 60 minutes)</li>
-          <li>Monthly review of your business performance and numbers</li>
-          <li>Text and email access between sessions</li>
-          <li>Responses within one business day</li>
-          <li>Strategic recommendations and accountability</li>
-          <li>A six-month business impact report</li>
-        </ul>
-        <a class="btn ghostbtn" href="mailto:hello@builtbycapri.com?subject=Advisory">Ask about Advisory</a>
-      </div>
-      <div class="tier lead">
-        <h3>Advisory Plus</h3>
-        <p class="tier-tag">Where strategy meets execution. We identify what needs to happen, prioritize it, and put it into action.</p>
-        <p class="tier-price"><b>$1,000</b><span>/ month</span></p>
-        <ul>
-          <li>Everything in Advisory</li>
-          <li>Four hours of implementation per month</li>
-          <li>Technical fixes and workflow improvements</li>
-          <li>Systems optimization</li>
-          <li>Implementation planning and prioritization</li>
-        </ul>
-        <a class="btn" href="mailto:hello@builtbycapri.com?subject=Advisory%20Plus">Ask about Advisory Plus</a>
-      </div>
-    </div>
-    <p class="commit reveal">Both engagements begin with a six-month commitment. Meaningful business improvement takes time, and our work is designed around continuous support, refinement, and progress, not one-time fixes. If you end before six months, the remaining months are due.</p>
-    <div class="roi reveal">
-      <div class="roi-l">
-        <h3>You'll know what changed.</h3>
-        <p>When we start, I record where your business stands. Every month, I track the work and what it changed. At six months, you get a report that shows:</p>
-      </div>
-      <ul>
-        <li>Your original business challenges</li>
-        <li>The improvements we put in place</li>
-        <li>Hours you got back</li>
-        <li>Costs we cut</li>
-        <li>Revenue or gross profit gained, where it can be tied to the work</li>
-        <li>Operational improvements</li>
-        <li>Opportunities still open</li>
-        <li>Recommendations for the next six months</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
+<div class="wrap">
+  <section class="close">
+    <h2 class="big reveal">Tell us what you're working on.</h2>
+    <p class="sub reveal">Answer four short questions. After we talk, we'll review what you need and send your price in writing before anything starts.</p>
+    <a class="btn reveal" href="/start/">Start here</a>
+  </section>
+</div>
 </main>
 
 <div class="wrap">
 
-  <a class="planbar" id="planbar" href="#plan" hidden><span>Your plan</span><b id="barSum">$0</b><em>View</em></a>
 
   <footer class="foot">
-    <nav class="links" aria-label="Footer"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/work/">All my work</a><a href="/blog/">Blog</a><a href="/care/">Care plans</a><a href="/salons/">Salons</a><a href="/barbershops/">Barbershops</a><a href="/privacy/site/">Privacy</a><a href="/privacy/">Aria privacy</a><a href="/tos/">Terms</a></nav>
+    <nav class="links" aria-label="Footer"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/work/">Our work</a><a href="/pricing/">Pricing</a><a href="/blog/">Blog</a><a href="/care/">Care plans</a><a href="/salons/">Salons</a><a href="/barbershops/">Barbershops</a><a href="/privacy/site/">Privacy</a><a href="/privacy/">Aria privacy</a><a href="/tos/">Terms</a></nav>
     <small>Capri · Built by Capri · Miami · <a href="mailto:hello@builtbycapri.com">hello@builtbycapri.com</a></small>
   </footer>
 </div>
 
 <script>
-const words = ["business?", "salon?", "startup?", "shop?", "brand?", "team?"];
+const words = ["business?", "startup?", "shop?", "team?"];
 const swap = document.getElementById("swap");
 // Hold the slot at the widest word, so the headline never reflows as the word changes.
 function holdWidth() {
@@ -874,276 +588,22 @@ function holdWidth() {
 holdWidth();
 document.fonts?.ready.then(holdWidth);
 addEventListener("resize", holdWidth);
+// One pass through the words, landing back on "business?", all inside 5 seconds (WCAG 2.2.2).
 let wi = 0;
-setInterval(() => {
-  swap.firstElementChild.classList.add("out");
-  setTimeout(() => { wi = (wi + 1) % words.length; swap.innerHTML = `<span>${words[wi]}</span>`; }, 330);
-}, 2400);
-
-// The placeholder types out real problems, so the box never stares back blank.
-const ideas = [
-  "I chase clients for deposits every week...",
-  "No-shows are eating my Saturdays...",
-  "My team does everything in spreadsheets...",
-  "I need an app built and don't know where to start...",
-  "I want an AI assistant answering my DMs...",
-];
-const ta = document.getElementById("hard");
-const typeBox = document.getElementById("ownText");
-let ii = 0, ci = 0, del = false;
-(function type() {
-  if (document.activeElement === typeBox || typeBox.value) { typeBox.placeholder = "Type it in your own words"; return setTimeout(type, 600); }
-  const s = ideas[ii];
-  ci += del ? -1 : 1;
-  typeBox.placeholder = s.slice(0, ci);
-  if (!del && ci === s.length) { del = true; return setTimeout(type, 1600); }
-  if (del && ci === 0) { del = false; ii = (ii + 1) % ideas.length; }
-  setTimeout(type, del ? 22 : 45);
-})();
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const spin = setInterval(() => {
+    swap.firstElementChild.classList.add("out");
+    setTimeout(() => {
+      wi = (wi + 1) % words.length;
+      swap.innerHTML = `<span>${words[wi]}</span>`;
+      if (wi === 0) clearInterval(spin);
+    }, 330);
+  }, 1100);
+}
 
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("seen"); io.unobserve(e.target); } }), { threshold: .15 });
 document.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = (el.closest(".hero") ? i * 120 : 0) + "ms"; io.observe(el); });
 
-// "Tell me" opens the quick questions.
-document.querySelector(".hero-cta").onclick = (e) => { e.preventDefault(); openQuestions(); };
-
-// The plan builder. Problems suggest a starting point, the visitor can change it,
-// then adds features (priced on the call) and extras (priced here). The sheet shows
-// what it takes to start and what it costs monthly, kept apart on purpose.
-const START = {
-  launch:  { name: "Business Launch Package", note: "For a new business. Your website plus everything to open your doors", setup: [1250, 1250], was: 1850, deal: "Launch price", mo: [100, 100] },
-  site:    { name: "Website", note: "Designed and built for you", setup: [300, 500], mo: [100, 100] },
-  booking: { name: "Booking website", note: "Clients book and pay without the DMs", setup: [500, 900], mo: [125, 175] },
-  store:   { name: "Online store", note: "Sell your products online", setup: [750, 1500], mo: [175, 250] },
-  portal:  { name: "Client portal", note: "A private place for your clients to log in", setup: [750, 1500], mo: [150, 250] },
-  custom:  { name: "Custom application", note: "An app or tool built around how you work", setup: [1000, 2500], plus: true, mo: [200, 400] },
-  auto:    { name: "Business automation", note: "Reminders, follow-ups and payment links that run themselves", setup: [300, 750], mo: [100, 150] },
-  // Offered through the tax ad's questions only, so it isn't in ORDER and the plan builder doesn't list it.
-  numbers: { name: "Know Your Numbers", note: "Connect what you already use so you can see what came in, what went out, and what to set aside", setup: [150, 150], mo: [50, 50] },
-  blue:    { name: "Not sure, help me figure it out", note: "Business Blueprint: we map what you need and you leave with a written plan", setup: [199, 199], mo: [0, 0] },
-};
-const ORDER = ["launch", "site", "booking", "store", "portal", "custom", "auto", "blue"];
-// When several problems are picked, the biggest build they point to is the suggestion.
-const PRIORITY = ["launch", "custom", "store", "portal", "booking", "site", "auto"];
-const FEATS = {
-  launch:  ["Deposits at booking", "Gallery of your work", "Menu or price list", "Extra pages"],
-  site:    ["Contact or quote form", "Gallery of your work", "Menu or price list", "Extra pages", "Show up on Google"],
-  booking: ["Deposits at booking", "Policy checkbox before booking", "Intake questions", "More than one staff member", "Group bookings"],
-  store:   ["Card and Apple Pay checkout", "Shipping", "Local pickup", "Inventory tracking", "Discount codes"],
-  portal:  ["Client logins", "Shared files", "Invoices and payments", "Status updates", "Messages"],
-  custom:  ["Logins and accounts", "Dashboard and reports", "Payments", "AI features", "Connects to tools you use"],
-  auto:    ["Payment links and reminders", "Follow-up texts or emails", "Late fees", "Reports sent to you", "Connects to tools you use"],
-  blue:    [],
-};
-// Extras come from the Launch package's own list, so inside Launch they read as included.
-const EXTRA = {
-  logo:    { name: "Logo design", setup: 300, inLaunch: true },
-  gbp:     { name: "Google Business Profile", setup: 75, inLaunch: true },
-  post:    { name: "Launch content and share graphic", setup: 100, inLaunch: true },
-  naming:  { name: "Name and domain research", setup: 75, inLaunch: true },
-  pricing: { name: "Service and pricing review", setup: 200, inLaunch: true },
-  phone:   { name: "Business number setup", setup: 125, inLaunch: true },
-  reg:     { name: "Business registration guidance", setup: 175, inLaunch: true },
-  texts:   { name: "Reminder texts", setup: 25, mo: 10 },
-  app:     { name: "Your own app", note: "One of my ready-made apps, like rent and repair tracking, set up with your name and your data. Opens from your phone's home screen", setup: 1000, mo: 200, notFor: ["custom"] },
-  fund:    { name: "Funding Ready setup", note: "Business credit and lender-ready records", talk: true },
-};
-const LINE = { launch: "start", site: "customers", booking: "customers", store: "customers", portal: "grow", custom: "idea", auto: "manual", fund: "grow" };
-// Typed problems are matched on plain words. Anything unmatched becomes a Blueprint.
-const WORDS = [
-  [/\b(book\w*|appoint\w*|schedul\w*|dms?|calendar|reserv\w*)\b/i, "booking"],
-  [/\b(orders?|sell\w*|shop online|checkout|store|products?|ship(s|ping)?)\b/i, "store"],
-  [/\b(start(ing)? (a|my|out|up)|launch\w*|new business|llc|ein|register\w*)\b/i, "launch"],
-  [/\b(website|site|google|found|find me|dated|old|outdated)\b/i, "site"],
-  [/\b(chas\w*|remind\w*|late|invoic\w*|follow\w*|repeat\w*|manual\w*|same|every day|texts?|come back|retain\w*)\b/i, "auto"],
-  [/\b(portal|log ?in|client files|updates?|status|documents?)\b/i, "portal"],
-  [/\b(spreadsheets?|track\w*|in my head|dashboards?|apps?|system\w*|inventory|staff|reports?|idea|ai)\b/i, "custom"],
-  [/\b(fund\w*|loans?|credit|capital|lenders?|money to grow|grants?)\b/i, "fund"],
-];
-
-const UNSURE = /not sure|don['’]?t know|no idea|unsure|confus/i;
-
-const $ = (id) => document.getElementById(id);
-const chipsEl = $("chips"), rowsEl = $("rows"), sumEl = $("sum"), moEl = $("mo"), careEl = $("care"), sendBtn = $("sendPlan"),
-      startsEl = $("starts"), featsEl = $("feats"), extrasEl = $("extras"), askForm = $("ask"),
-      pickEl = $("pick"), sheetEl = $("sheet"), planBox = $("planBox");
-let chosen = null;            // set once the visitor picks a starting point themselves
-const feats = new Set(), extras = new Set();
-
-const money = (n) => "$" + n.toLocaleString();
-const range = ([lo, hi], plus) => (lo === hi ? money(lo) : `${money(lo)}–${money(hi)}`) + (plus ? "+" : "");
-
-function picked() {
-  const on = [...chipsEl.querySelectorAll(".chip.on")];
-  const keys = new Set(on.flatMap((c) => c.dataset.k.split(",")));
-  const suggested = PRIORITY.find((k) => keys.has(k)) || (keys.has("blue") ? "blue" : null);
-  const start = chosen || suggested;
-  const ex = new Set(extras);
-  if (keys.has("fund")) ex.add("fund");
-  if (!start || start === "blue") [...ex].forEach((k) => k !== "fund" && ex.delete(k));
-  return { on, keys, suggested, start, ex: [...ex].filter((k) => !(start === "launch" && EXTRA[k].inLaunch) && !(EXTRA[k].notFor || []).includes(start)) };
-}
-
-function totals({ start, ex }) {
-  const s = START[start];
-  const setup = s ? [...s.setup] : [0, 0], mo = s ? [...s.mo] : [0, 0];
-  ex.forEach((k) => { const e = EXTRA[k]; if (e.talk) return; setup[0] += e.setup; setup[1] += e.setup; if (e.mo) { mo[0] += e.mo; mo[1] += e.mo; } });
-  return { setup, mo, plus: !!(s && (s.plus || (start === "launch" && feats.size))) };
-}
-
-function render() {
-  const fx = document.activeElement, fd = fx && fx.dataset ? fx.dataset : {};
-  const refocus = fd.s ? `[data-s="${fd.s}"]` : fd.x ? `[data-x="${fd.x}"]` : fd.f ? `[data-f="${CSS.escape(fd.f)}"]` : null;
-  const thanks = $("thanks");
-  if (thanks.classList.contains("on")) { thanks.classList.remove("on"); $("askBody").hidden = false; askForm.querySelector('button[type="submit"]').disabled = false; $("note").textContent = ""; closeForm(); }
-  const p = picked(), { start, suggested, ex } = p, s = START[start];
-  [...feats].forEach((f) => { if (!start || !FEATS[start].includes(f)) feats.delete(f); });
-
-  startsEl.innerHTML = ORDER.map((k) => {
-    const o = START[k], on = k === start;
-    const price = k === "blue" ? money(199) : `${range(o.setup, o.plus)}<small>${k === "launch" ? "then $100/mo" : `then ${range(o.mo, o.plus)}/mo`}</small>`;
-    return `<button type="button" class="opt${on ? " on" : ""}" data-s="${k}" aria-pressed="${on}"><span><b>${o.name}${k === suggested && !chosen ? '<em class="sug">Suggested</em>' : ""}</b><small>${o.note}</small></span><span class="p">${price}</span></button>`;
-  }).join("");
-
-  $("featWrap").hidden = !start || !FEATS[start].length;
-  featsEl.innerHTML = start ? FEATS[start].map((f) => `<button type="button" class="chip${feats.has(f) ? " on" : ""}" data-f="${f}" aria-pressed="${feats.has(f)}">${f}</button>`).join("") : "";
-
-  $("extraWrap").hidden = !start || start === "blue";
-  extrasEl.innerHTML = Object.entries(EXTRA).filter(([, e]) => !(e.notFor || []).includes(start)).map(([k, e]) => {
-    const inc = start === "launch" && e.inLaunch, on = inc || ex.includes(k);
-    const price = inc ? "Included" : e.talk ? "Let's talk" : `${money(e.setup)}${e.mo ? `<small>plus $${e.mo}/mo</small>` : ""}`;
-    return `<button type="button" class="opt sm${on ? " on" : ""}${inc ? " inc" : ""}" data-x="${k}" aria-pressed="${on}"${inc ? " disabled" : ""}><span><b>${e.name}</b>${e.note ? `<small>${e.note}</small>` : ""}</span><span class="p">${price}</span></button>`;
-  }).join("");
-
-  rowsEl.innerHTML = "";
-  if (s) rowsEl.insertAdjacentHTML("beforeend", `<li><div><span>${start === "blue" ? "Business Blueprint" : s.name}${s.deal ? `<em class="deal">${s.deal}</em>` : ""}</span><small>${s.note}</small>${s.was ? `<small>A ${money(s.was)} value</small>` : ""}</div><b>${range(s.setup, s.plus)}</b></li>`);
-  if (feats.size) rowsEl.insertAdjacentHTML("beforeend", `<li><div><span>Features</span><small>${[...feats].join(", ")}</small></div><b class="talk">On our call</b></li>`);
-  ex.forEach((k) => { const e = EXTRA[k]; rowsEl.insertAdjacentHTML("beforeend", `<li><div><span>${e.name}</span>${e.mo ? `<small>Plus $${e.mo} a month</small>` : e.note ? `<small>${e.note}</small>` : ""}</div><b>${e.talk ? "Let's talk" : money(e.setup)}</b></li>`); });
-  if (!rowsEl.children.length) rowsEl.innerHTML = '<li class="empty">Tap anything and watch your plan come together.</li>';
-
-  const t = totals(p);
-  sumEl.textContent = s ? range(t.setup, t.plus) : ex.length ? "Let's talk" : "$0";
-  moEl.textContent = t.mo[1] ? range(t.mo, t.plus) : s ? "None" : ex.length ? "Let's talk" : "$0";
-  careEl.textContent = !s ? "" : start === "blue"
-    ? "No monthly fee. If you hire me to build it, the $199 comes off your build."
-    : `The monthly is your ${({ custom: "app", portal: "portal", auto: "automation" })[start] || (ex.includes("app") ? "website and app" : "website")} license and care plan: hosting, maintenance and support. 12 month minimum.${start === "launch" ? " Launch pricing, in exchange for a review and permission to feature your site." : ""}`;
-
-  $("fine").innerHTML = (start === "blue" ? "You pay the $199 when you book your session."
-    : start === "launch" ? `Your price is set. ${money(625)} to start, and the rest at launch, or ask about a payment plan.${feats.size ? " Any features you add are priced on our call." : ""}`
-    : "These are base prices. Your final price depends on what you actually need. We settle it on a free call, and you get it in writing before anything starts. You pay half the setup to start and the rest at launch." + (s && t.setup[1] >= 500 ? " Setups of $500 or more can be spread over three months for 10% more." : ""))
-    + ' <a href="/payments/">How payment works</a>';
-  const any = !!(s || ex.length);
-  sendBtn.disabled = !any;
-  const lines = new Set(p.on.flatMap((c) => c.dataset.line ? [c.dataset.line] : c.dataset.k.split(",").map((k) => LINE[k]).filter(Boolean)));
-  document.querySelectorAll(".s[data-line]").forEach((c) => c.classList.toggle("lit", lines.has(c.dataset.line)));
-  if (!any) closeForm();
-  sheetEl.hidden = !any && pickEl.hidden;
-  chipsEl.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", c.classList.contains("on")));
-  syncBar();
-  if (refocus) { const el = document.querySelector(refocus); if (el) el.focus({ preventScroll: true }); }
-}
-
-function openPick() {
-  if (!pickEl.hidden) return;
-  pickEl.hidden = false; $("diy").hidden = true; planBox.classList.add("both");
-}
-$("takeLaunch").onclick = (e) => { e.preventDefault(); openPick(); chosen = "launch"; render(); startsEl.scrollIntoView({ behavior: "smooth", block: "start" }); };
-$("diy").onclick = () => { openPick(); render(); pickEl.scrollIntoView({ behavior: "smooth", block: "nearest" }); };
-chipsEl.addEventListener("click", (e) => { const c = e.target.closest(".chip"); if (!c) return; c.classList.toggle("on"); render(); });
-startsEl.addEventListener("click", (e) => { const b = e.target.closest(".opt"); if (!b) return; chosen = b.dataset.s;
-  [...extras].forEach((k) => { if ((EXTRA[k].notFor || []).includes(chosen)) extras.delete(k); }); render(); });
-featsEl.addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (!b) return; const f = b.dataset.f; feats.has(f) ? feats.delete(f) : feats.add(f); render(); });
-extrasEl.addEventListener("click", (e) => {
-  const b = e.target.closest(".opt"); if (!b || b.disabled) return;
-  const k = b.dataset.x;
-  if (k === "fund") { const chip = chipsEl.querySelector('.chip[data-k="fund"]'); if (chip.classList.contains("on")) { chip.classList.remove("on"); extras.delete("fund"); render(); return; } }
-  extras.has(k) ? extras.delete(k) : extras.add(k); render();
-});
-
-$("own").onsubmit = (e) => {
-  e.preventDefault();
-  const input = $("ownText"), text = input.value.trim();
-  if (!text) return;
-  const unsure = UNSURE.test(text);
-  const keys = unsure ? [] : [...new Set(WORDS.filter(([re]) => re.test(text)).map(([, k]) => k))];
-  const c = document.createElement("button");
-  c.type = "button"; c.className = "chip own-chip on"; c.dataset.k = (keys.length ? keys : ["blue"]).join(",");
-  c.textContent = text.length > 60 ? text.slice(0, 57) + "..." : text;
-  c.dataset.full = text;
-  chipsEl.append(c); input.value = ""; render();
-};
-
-// "That's me" on a situation card taps the matching problem, opens the builder and shows the plan.
-$("cards").addEventListener("click", (e) => {
-  const b = e.target.closest(".me-btn"); if (!b) return;
-  const chip = [...chipsEl.querySelectorAll(".chip")].find((c) => c.textContent === b.dataset.chip);
-  if (!chip) return;
-  chip.classList.toggle("on"); openPick(); render();
-  if (chip.classList.contains("on")) pickEl.scrollIntoView({ behavior: "smooth", block: "start" });
-});
-
-// A small bar keeps the running total in view on phones until the plan itself is on screen.
-const planbar = $("planbar");
-planbar.onclick = (e) => { e.preventDefault(); sheetEl.scrollIntoView({ behavior: "smooth", block: "start" }); };
-let sheetSeen = false;
-new IntersectionObserver((es) => { sheetSeen = es[0].isIntersecting; syncBar(); }, { threshold: .25 }).observe(sheetEl);
-function syncBar() {
-  const p = picked(), t = totals(p);
-  planbar.hidden = !p.start || sheetSeen;
-  $("barSum").textContent = p.start ? range(t.setup, t.plus) : "$0";
-}
-
-// What lands in Capri's inbox: the problems, the plan line by line, and both totals.
-function snapshot() {
-  const p = picked(), s = START[p.start];
-  if (!s && !p.ex.length) return null;
-  const t = totals(p), moText = t.mo[1] ? `${range(t.mo, t.plus)}/mo` : "no monthly";
-  return {
-    problems: p.on.map((c) => c.dataset.full || c.textContent),
-    services: [
-      s && `${p.start === "blue" ? "Business Blueprint" : s.name}: ${range(s.setup, s.plus)} to start${s.mo[1] ? `, then ${range(s.mo, s.plus)} a month` : ""}${s.deal ? ` (${s.deal}, ${money(s.was)} value)` : ""}`,
-      feats.size && `Features: ${[...feats].join(", ")}`,
-      ...p.ex.map((k) => { const e = EXTRA[k]; return `${e.name}: ${e.talk ? "let's talk" : money(e.setup) + (e.mo ? ` plus $${e.mo}/mo` : "")}`; }),
-    ].filter(Boolean),
-    estimate: s ? `${range(t.setup, t.plus)} then ${moText}` : "Let's talk",
-  };
-}
-function closeForm() { askForm.hidden = true; sendBtn.hidden = false; }
-sendBtn.onclick = () => {
-  sendBtn.hidden = true; askForm.hidden = false;
-  askForm.querySelector('input[name="name"]').focus({ preventScroll: true });
-  askForm.scrollIntoView({ behavior: "smooth", block: "nearest" });
-};
-
-const stageSel = document.querySelector(".stage");
-const stageTint = () => stageSel.classList.toggle("blank", !stageSel.value);
-stageSel.onchange = stageTint; stageTint();
-
-// Sends through the site's contact form, which emails Capri. Phone or email both work.
-document.getElementById("ask").onsubmit = async (e) => {
-  e.preventDefault();
-  const f = new FormData(e.target), note = document.getElementById("note"), btn = e.target.querySelector('button[type="submit"]');
-  const email = f.get("email").toString().trim(), phone = f.get("phone").toString().trim();
-  if (!email && !phone) { note.textContent = "Add an email or a phone number so I can reach you."; return; }
-  const body = { name: f.get("name"), business: f.get("business"), email, phone, stage: f.get("stage"),
-                 project: f.get("project"), company_site: f.get("company_site"), source: "Plan builder", ...snapshot() };
-  btn.disabled = true; note.textContent = "Sending...";
-  try {
-    const r = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) });
-    const out = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(out.error || "That didn't send. Try again in a minute.");
-    document.getElementById("who").textContent = f.get("name").toString().trim().split(" ")[0] || "friend";
-    document.getElementById("askBody").hidden = true;
-    document.getElementById("thanks").classList.add("on");
-    window.fbq && fbq("track", "Lead", { content_name: "Plan builder" });
-  } catch (err) {
-    note.textContent = err.message; btn.disabled = false;
-  }
-};
-
-startQuestions();
-// "Build your plan" links on the other pages still open the full builder.
-if (location.hash === "#build") { openPick(); render(); requestAnimationFrame(() => pickEl.scrollIntoView({ behavior: "instant", block: "start" })); }
 </script>
 </body>
 </html>

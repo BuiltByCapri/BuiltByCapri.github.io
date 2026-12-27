@@ -43,7 +43,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.55 var(--sa
 .topnav{gap:1.3rem}.topnav a{position:relative;padding:.3rem 0}
 .topnav a[aria-current]{color:var(--text)!important}
 .topnav a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:-.15rem;height:2px;border-radius:2px;background:#C9A45C}
-@media (max-width:560px){.topnav{gap:1rem}.topnav a[href="/"]{display:none}}
+@media (max-width:560px){.topnav{gap:1rem}.topnav a[href="/"]{display:none}}@media (max-width:460px){.topnav a[href="/blog/"]:not([aria-current]){display:none}}
 .mini{font:700 13px var(--sans);color:#14110C;background:#F3EBDD;padding:.4rem .9rem;border-radius:99px;text-decoration:none}
 
 .intro{padding:clamp(4rem,12vw,8rem) 0 3rem;text-align:center}
@@ -177,16 +177,18 @@ section{padding:4rem 0}
 @media (prefers-reduced-motion:reduce){.portal{animation:none}.cta{opacity:1;animation:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
-<!-- Meta Pixel Code --><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', '1036106722125920'); fbq('track', 'PageView');</script><noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1036106722125920&ev=PageView&noscript=1"/></noscript><!-- End Meta Pixel Code -->
+<!-- Meta Pixel Code --><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('set','autoConfig',false,'1036106722125920');fbq('init', '1036106722125920'); fbq('track', 'PageView');</script><noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1036106722125920&ev=PageView&noscript=1"/></noscript><!-- End Meta Pixel Code -->
 </head>
 <body>
-<style>.skip{position:absolute;left:-9999px;top:0;z-index:9999}.skip:focus{left:16px;top:16px;background:#FBF4E6;color:#14110C;padding:10px 16px;border-radius:8px;font:600 15px system-ui,sans-serif;text-decoration:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.foot small a{text-decoration:underline;text-underline-offset:3px}</style><a class="skip" href="#main">Skip to content</a>
+<style>.skip{position:absolute;left:-9999px;top:0;z-index:9999}.skip:focus{left:16px;top:16px;background:#FBF4E6;color:#14110C;padding:10px 16px;border-radius:8px;font:600 15px system-ui,sans-serif;text-decoration:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.foot small a{text-decoration:underline;text-underline-offset:3px}
+.topnav a{display:inline-flex!important;align-items:center;min-height:44px}
+</style><a class="skip" href="#main">Skip to content</a>
 <div class="aura" aria-hidden="true"><i></i><i></i></div>
 <canvas id="sky" aria-hidden="true"></canvas>
 
 <header class="top"><div class="wrap">
   <a class="brand" href="/"><img src="/builtbycapri-logo.png" alt="Built by Capri" width="300" height="128"></a>
-  <nav class="topnav" aria-label="Main"><a href="/">Home</a><a href="/work/">Work</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+  <nav class="topnav" aria-label="Main"><a href="/">Home</a><a href="/work/">Work</a><a href="/pricing/">Pricing</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
 </div></header>
 
 <div class="wrap" style="max-width:68rem">
@@ -194,8 +196,8 @@ section{padding:4rem 0}
   <div class="hero">
   <section class="intro">
     <h1 aria-label="The Wondersaurs started as a world in Raine's head."><span class="w" style="--i:0">The</span> <span class="w" style="--i:1">Wondersaurs</span> <span class="w" style="--i:2">started</span> <span class="w" style="--i:3">as</span> <span class="w" style="--i:4">a</span> <span class="w" style="--i:5">world</span> <span class="w" style="--i:6">in</span> <span class="w grad" style="--i:7">Raine's</span> <span class="w grad" style="--i:8">head.</span></h1>
-    <p class="lead">I built the place where you get to visit it. If you're making something of your own, I can build it a home too.</p>
-    <p class="cta"><a class="btn" href="/contact/">Tell me what you're making</a></p>
+    <p class="lead">We built the place where you get to visit it. If you're making something of your own, we can build it a home too.</p>
+    <p class="cta"><a class="btn" href="/contact/">Tell us what you're making</a></p>
   </section>
 
   <section class="portal-wrap" aria-label="The Wondersaurs site">
@@ -218,7 +220,7 @@ section{padding:4rem 0}
   </section>
 
   <section class="end">
-    <a class="more reveal" href="/work/">See more of my work</a>
+    <a class="more reveal" href="/work/">See more of our work</a>
   </section>
 
 </main>
