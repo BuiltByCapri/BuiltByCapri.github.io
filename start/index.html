@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Start here · Built by Capri</title>
+<meta name="description" content="Tell us about your business and what's getting in the way. Four quick questions, and we'll get back to you within a day.">
+<link rel="canonical" href="https://builtbycapri.com/start/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Built by Capri">
+<meta property="og:url" content="https://builtbycapri.com/start/">
+<meta property="og:title" content="Start here · Built by Capri">
+<meta property="og:description" content="Tell us about your business and what's getting in the way. Four quick questions.">
+<meta property="og:image" content="https://builtbycapri.com/og-emerald.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#020D09; --text:#F3EBDD; --dim:#A49C8E; --line:rgba(217,181,110,.32); --gold:#E8C987;
+  --grad:linear-gradient(100deg,#C9A45C 0%,#E8C987 28%,#FFF4DA 50%,#E8C987 72%,#C9A45C 100%);
+  --sans:"Manrope",system-ui,sans-serif; --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.55 var(--sans);letter-spacing:-.01em;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.wrap{max-width:60rem;margin:0 auto;padding:0 20px}
+.aura{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.aura i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(90px);opacity:.34;animation:float 20s ease-in-out infinite alternate}
+.aura i:nth-child(1){background:#0E6B47;left:-20vmax;top:-30vmax}
+.aura i:nth-child(2){background:#1FA572;right:-25vmax;top:-10vmax;animation-delay:-7s;opacity:.2}
+@keyframes float{to{transform:translate(10vmax,8vmax) scale(1.15)}}
+
+.top{position:sticky;top:0;z-index:10;background:rgba(2,13,9,.94);border-bottom:1px solid var(--line)}
+.top .wrap{max-width:68rem;display:flex;justify-content:space-between;align-items:center;height:60px}
+.brand{font:600 17px var(--sans);color:var(--text);text-decoration:none;letter-spacing:-.02em}
+.brand img{display:block;height:46px;width:auto}
+.topnav{display:flex;align-items:center;gap:1.1rem}
+.topnav a:not(.mini){color:var(--dim);text-decoration:none;font:600 14px var(--sans)}
+.topnav{gap:1.3rem}.topnav a{position:relative;padding:.3rem 0}
+.topnav a[aria-current]{color:var(--text)!important}
+.topnav a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:-.15rem;height:2px;border-radius:2px;background:#C9A45C}
+@media (max-width:560px){.topnav{gap:1rem}.topnav a[href="/"]{display:none}}@media (max-width:460px){.topnav a[href="/blog/"]:not([aria-current]){display:none}}
+.mini{font:700 13px var(--sans);color:#14110C;background:#F3EBDD;padding:.4rem .9rem;border-radius:99px;text-decoration:none}
+
+.intro{padding:clamp(4rem,12vw,8rem) 0 3rem;text-align:center}
+.eyebrow{font:600 15px var(--sans);color:var(--dim);margin:0 0 1rem}
+h1{font:700 clamp(44px,8vw,88px)/1.02 var(--sans);letter-spacing:-.045em;margin:0}
+.grad{background:var(--grad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s linear infinite}
+@keyframes sheen{to{background-position:200% 0}}
+.intro .lead{font:500 clamp(19px,2.6vw,23px)/1.45 var(--sans);color:var(--dim);max-width:38rem;margin:1.6rem auto 0}
+.intro .lead b{color:var(--text);font-weight:600}
+
+h2{font:700 clamp(32px,5vw,52px)/1.05 var(--sans);letter-spacing:-.04em;margin:0 0 1.6rem;text-align:center}
+section{padding:4rem 0}
+.creds{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.cred{border:1px solid var(--line);border-radius:24px;padding:1.6rem}
+.cred .k{font:800 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 .6rem}
+.cred h3{font:700 22px/1.2 var(--sans);letter-spacing:-.025em;margin:0 0 .3rem}
+.cred .sm{color:var(--dim);font-size:14px;margin:0 0 1rem}
+.cred p{margin:0;color:var(--dim);font-size:16px}
+.cred p b{color:var(--text);font-weight:600}
+
+.steps{display:grid;gap:1.1rem;max-width:44rem;margin:0 auto}
+.step{display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:start;padding:1.4rem 0;border-top:1px solid var(--line)}
+.step:last-child{border-bottom:1px solid var(--line)}
+.step i{font-style:normal;width:12px;height:12px;border-radius:50%;margin-top:.55rem;background:#C9A45C;box-shadow:0 0 18px rgba(232,201,135,.6)}
+.step h3{font:700 22px/1.2 var(--sans);letter-spacing:-.025em;margin:0 0 .3rem}
+.step p{margin:0;color:var(--dim)}
+
+.why{max-width:40rem;margin:0 auto}
+.why p{font:500 clamp(18px,2.2vw,20px)/1.6 var(--sans);color:var(--dim);margin:0 0 1.2rem}
+.why p b{color:var(--text);font-weight:600}
+
+.end{text-align:center;padding:4rem 0 3rem}
+.end p{color:var(--dim);font-size:19px;margin:0 0 1.8rem}
+.btn{position:relative;overflow:hidden;font:700 17px var(--sans);background:linear-gradient(180deg,#FBF4E6,#E8DCC4);color:#14110C;border:0;border-radius:99px;padding:1rem 1.7rem;text-decoration:none;display:inline-block;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(201,164,92,.55),0 8px 30px -14px rgba(217,181,110,.45)}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.9),transparent);transform:skewX(-20deg);animation:glint 3.6s ease-in-out infinite}
+@keyframes glint{0%,60%{left:-60%}100%{left:130%}}
+
+.foot{text-align:center;padding:2rem 0 5rem}
+.links{display:flex;gap:1.4rem;justify-content:center;flex-wrap:wrap}
+.links a,.foot small a{color:var(--dim);text-decoration:none;font-size:15px}
+.foot small{display:block;color:var(--dim);margin-top:1.4rem;font-size:14px}
+@media (hover:hover){.links a:hover,.foot small a:hover,.topnav a:not(.mini):hover{color:var(--gold)}}
+
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.seen{opacity:1;transform:none}
+@media (max-width:760px){.creds{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* A11y pass 12/26: motion stops, 3:1 control borders, 44px targets, visible focus */
+.grad{animation-iteration-count:1!important}
+.btn::after{animation-iteration-count:2!important}
+.aura i{animation:none!important}
+input,textarea,select,.stage,.chip,.go,.opt,.fbtn,.filter button,.filters button{border-color:rgba(217,181,110,.62)!important}
+input:focus-visible,textarea:focus-visible,select:focus-visible,.stage:focus-visible{outline:2px solid #E8C987!important;outline-offset:2px}
+.topnav a{display:inline-flex;align-items:center;min-height:44px}
+.links a,.foot small a{display:inline-flex;align-items:center;min-height:44px}
+.go,.chip{min-height:44px}
+.skip:focus{padding:14px 18px!important}
+</style>
+<style>
+:root{--edge:rgba(217,181,110,.62)}
+.form label{display:grid;gap:6px;font:600 15px var(--sans);color:var(--text)}
+.opt-l{color:var(--dim);font-weight:500}
+.st{max-width:36rem;margin:0 auto;padding:0 0 4rem;min-height:70vh}
+.st-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.6rem 0 .9rem}
+.st-count{color:var(--dim);font:600 14px var(--sans);margin:0}
+.st-back{font:600 15px var(--sans);color:var(--dim);background:none;border:0;padding:10px 0;min-height:44px;cursor:pointer}
+.st-back:hover{color:var(--text)}
+.st-bar{height:3px;border-radius:3px;background:rgba(217,181,110,.2);overflow:hidden}
+.st-bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:3px;transition:width .5s var(--ease)}
+.st-step{padding:2.2rem 0 0;animation:stin .4s var(--ease)}
+@keyframes stin{from{opacity:0;transform:translateX(18px)}}
+.st h1{font:700 clamp(30px,7vw,44px)/1.08 var(--sans);letter-spacing:-.04em;margin:0 0 .8rem;outline:0;text-wrap:balance}
+.st-sub{color:var(--dim);margin:0 0 1.4rem;font-size:17px}
+.st-done-sum{color:var(--dim);font-size:15px;margin:0 0 1.2rem}
+.st-done-sum b{color:var(--text);font-weight:600}
+.opts{display:grid;gap:8px}
+.o{width:100%;text-align:left;font:600 17px/1.3 var(--sans);letter-spacing:-.01em;color:var(--text);background:rgba(14,107,71,.12);border:1px solid var(--edge);border-radius:16px;padding:12px 18px;min-height:52px;cursor:pointer;transition:border-color .2s,background .2s}
+.o small{display:block;font-weight:500;font-size:14.5px;color:var(--dim);margin-top:2px}
+.o.on{background:#F3EBDD;color:#14110C;border-color:#F3EBDD}
+.o.on small{color:#4A4337}
+@media (hover:hover){.o:hover{border-color:#E8C987}}
+.more{font:600 15px var(--sans);color:var(--gold);background:none;border:0;padding:12px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.own{display:flex;gap:8px;margin-top:10px}
+.own input{flex:1}
+.tools h2{font:600 14px var(--sans);color:var(--dim);letter-spacing:0;text-align:left;margin:1.2rem 0 .5rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 15px/1.3 var(--sans);color:var(--text);background:transparent;border:1px solid var(--edge);border-radius:99px;padding:.55rem .95rem;min-height:44px;cursor:pointer}
+.chip.on{background:#F3EBDD;color:#14110C;border-color:#F3EBDD}
+@media (hover:hover){.chip:hover{border-color:#E8C987}}
+input[type=text],input[type=tel],input[type=email],textarea,select{width:100%;font:500 17px var(--sans);color:var(--text);background:rgba(14,107,71,.12);border:1px solid var(--edge);border-radius:16px;padding:14px 18px;min-height:54px}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#A49C8E 50%),linear-gradient(135deg,#A49C8E 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+select.blank{color:var(--dim)}
+option{background:#020D09;color:var(--text)}
+::placeholder{color:var(--dim)}
+textarea{resize:vertical;line-height:1.4}
+.form{display:grid;gap:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+.next{margin-top:1.4rem;display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+.btn{cursor:pointer}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn[disabled]::after{display:none}
+.skipq{font:600 15px var(--sans);color:var(--dim);background:none;border:0;padding:10px 0;min-height:44px;cursor:pointer}
+.skipq:hover{color:var(--text)}
+.note{color:var(--dim);font-size:15px;margin:0;min-height:1.4em}
+.note.bad{color:#F0B79A}
+.fine{color:var(--dim);font-size:14.5px;margin:1rem 0 0}
+.fine a,.st-sub a{color:var(--gold)}
+.st :is(button,input,textarea,select,a):focus-visible{outline:2px solid #E8C987;outline-offset:2px}
+.st-done .btn{margin-top:.4rem}
+.st-links{display:flex;gap:1.4rem;flex-wrap:wrap;margin-top:1.4rem}
+.st-links a{color:var(--gold);font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+@media (prefers-reduced-motion:reduce){.st-step{animation:none}.st-bar i{transition:none}}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<!-- Meta Pixel Code --><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('set','autoConfig',false,'1036106722125920');fbq('init', '1036106722125920'); fbq('track', 'PageView');</script><noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1036106722125920&ev=PageView&noscript=1"/></noscript><!-- End Meta Pixel Code -->
+</head>
+<body>
+<style>.skip{position:absolute;left:-9999px;top:0;z-index:9999}.skip:focus{left:16px;top:16px;background:#FBF4E6;color:#14110C;padding:10px 16px;border-radius:8px;font:600 15px system-ui,sans-serif;text-decoration:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.foot small a{text-decoration:underline;text-underline-offset:3px}
+.topnav a{display:inline-flex!important;align-items:center;min-height:44px}
+</style><a class="skip" href="#main">Skip to content</a>
+<div class="aura" aria-hidden="true"><i></i><i></i></div>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/builtbycapri-logo.png" alt="Built by Capri" width="300" height="128"></a>
+  <nav class="topnav" aria-label="Main"><a href="/">Home</a><a href="/work/">Work</a><a href="/pricing/">Pricing</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+</div></header>
+
+<div class="wrap">
+<main id="main" class="st">
+  <div class="st-head">
+    <button type="button" class="st-back" id="back">Back</button>
+    <p class="st-count" id="count" aria-live="polite">Step 1 of 4</p>
+  </div>
+  <div class="st-bar" aria-hidden="true"><i id="bar"></i></div>
+  <div id="stage"></div>
+  <noscript><p class="st-sub">This page needs JavaScript. You can also email <a href="mailto:hello@builtbycapri.com">hello@builtbycapri.com</a> or use the <a href="/contact/">contact page</a>.</p></noscript>
+</main>
+  <footer class="foot">
+    <nav class="links" aria-label="Footer"><a href="/">Home</a><a href="/about/">About</a><a href="/work/">Our work</a><a href="/pricing/">Pricing</a><a href="/blog/">Blog</a><a href="/care/">Care plans</a><a href="/salons/">Salons</a><a href="/barbershops/">Barbershops</a><a href="/privacy/">Privacy</a><a href="/tos/">Terms</a></nav>
+    <small>Capri · Built by Capri · Miami · <a href="mailto:hello@builtbycapri.com">hello@builtbycapri.com</a></small>
+  </footer>
+</div>
+
+<script>
+(() => {
+  // Four questions, one screen each: who it's for, what's going on, what they use now, where to reach them.
+  // Answers stay in this tab only. Back and the browser's back button both step back one screen.
+  const P = {
+    solo: {
+      first: ["I take bookings in my DMs", "I chase people to pay me", "I don't have a website", "My website looks dated", "I'm just starting out", "I do the same tasks every day", "I miss calls and messages while I work"],
+      more: ["I want to sell online", "Clients don't come back", "Clients keep asking me for updates", "It's all in my head or a spreadsheet", "I want business funding", "I have an idea for an app"],
+    },
+    team: {
+      first: ["We miss calls and messages", "We answer the same questions all day", "We chase payments", "We do the same tasks by hand every week", "Bookings come in from too many places", "Our website doesn't bring in business", "Everything lives in spreadsheets"],
+      more: ["Clients keep asking us for updates", "We want to sell online", "Nobody's sure who's doing what", "We don't know our numbers until tax time", "We have an idea for an app or tool"],
+    },
+    est: {
+      first: ["Our tools don't talk to each other", "Support takes up the whole day", "We lose calls and after-hours leads", "Customers wait too long for answers", "We pull reports together by hand", "New staff take too long to get up to speed"],
+      more: ["Approvals and handoffs get stuck", "Clients want to log in and see where things stand", "Our website doesn't match the business we are now", "We want to turn how we work into a product"],
+    },
+  };
+  const WHO = [["solo", "Just me", "I run it on my own"], ["team", "A small team", "A few people, maybe one location"], ["est", "An established business", "A bigger team, locations or departments"]];
+  const NOT_SURE = "Not sure, help me figure it out";
+  const TOOLS = [["Website", ["Wix", "Squarespace", "WordPress", "Shopify"]], ["Booking", ["Booksy", "Vagaro", "GlossGenius", "Square Appointments", "Calendly", "Instagram DMs"]],
+    ["Payments", ["Square", "Stripe", "PayPal", "Zelle or Cash App"]], ["Clients and messages", ["A CRM", "WhatsApp", "Email marketing", "Phone system"]],
+    ["Running the business", ["QuickBooks", "Spreadsheets", "Google Workspace", "Microsoft 365", "Zapier"]]];
+  const STEPS = ["who", "what", "tools", "reach"];
+
+  const q = new URLSearchParams(location.search);
+  const AD = (q.get("utm_campaign") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 20);
+  if (AD === "tax") { P.solo.first.unshift("I don't know what my business owes until tax time"); P.team.first.unshift("We don't know our numbers until tax time"); P.team.more = P.team.more.filter((x) => x !== "We don't know our numbers until tax time"); }
+
+  const st = { who: null, probs: [], own: "", tools: [], other: "", seeMore: false, sent: false, name: "" };
+  try { Object.assign(st, JSON.parse(sessionStorage.getItem("start")) || {}); } catch {}
+  const keep = () => { try { sessionStorage.setItem("start", JSON.stringify(st)); } catch {} };
+  const fresh = () => Object.assign(st, { who: null, probs: [], own: "", tools: [], other: "", seeMore: false, sent: false, name: "" });
+  // A new visit after sending starts over. Only a reload or Back on this page keeps the thank-you screen.
+  if (st.sent && !(history.state && history.state.st)) fresh();
+  // Only problems this page can show count, so nothing is sent that the visitor can't see or untick.
+  const known = (w) => w && P[w] ? [...P[w].first, ...P[w].more, NOT_SURE] : [];
+  st.probs = st.probs.filter((x) => known(st.who).includes(x));
+
+  // A homepage card can open this page with its problem already picked.
+  const pre = q.get("p");
+  const preWho = pre && Object.keys(P).find((k) => [...P[k].first, ...P[k].more].includes(pre));
+  if (preWho) { fresh(); st.who = preWho; st.probs = [pre]; st.seeMore = P[preWho].more.includes(pre); keep(); }
+
+  const stage = document.getElementById("stage"), bar = document.getElementById("bar"), count = document.getElementById("count"), backBtn = document.getElementById("back");
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const track = (step) => { window.va && window.va("event", { name: "Start page", data: { step, ad: AD || "none" } }); window.fbq && fbq("trackCustom", "StartPage", { step, ad: AD || "none" }); };
+  const label = (k) => (WHO.find(([w]) => w === k) || [])[1];
+
+  const VIEWS = {
+    who: () => `<h1 tabindex="-1">Who's this for?</h1><p class="st-sub">Four quick questions so we understand your business before we suggest anything.</p>
+      <div class="opts" role="group" aria-label="Who's this for">${WHO.map(([k, t, s]) => `<button type="button" class="o${st.who === k ? " on" : ""}" data-who="${k}" aria-pressed="${st.who === k}">${t}<small>${s}</small></button>`).join("")}</div>`,
+    what: () => { const list = P[st.who], shown = st.seeMore ? [...list.first, ...list.more] : list.first;
+      return `<p class="st-done-sum">For: <b>${label(st.who)}</b></p><h1 tabindex="-1">What's going on?</h1><p class="st-sub">Pick as many as you like.</p>
+      <div class="opts" role="group" aria-label="What's going on">${[...shown, NOT_SURE].map((t) => `<button type="button" class="o${st.probs.includes(t) ? " on" : ""}" data-p="${esc(t)}" aria-pressed="${st.probs.includes(t)}">${esc(t)}</button>`).join("")}</div>
+      ${st.seeMore ? "" : `<button type="button" class="more" id="more">See more</button>`}
+      <form class="own" id="own"><input type="text" id="ownText" maxlength="190" placeholder="Or say it in your own words" aria-label="Say it in your own words" value="${esc(st.own)}"></form>
+      <div class="next"><button type="button" class="btn" id="go">Continue</button><p class="note" id="pickNote" role="status"></p></div>`; },
+    tools: () => `<h1 tabindex="-1">What do you use now?</h1><p class="st-sub">Optional. It tells us what to connect before we talk.</p>
+      <div class="tools">${TOOLS.map(([g, ts]) => `<h2>${g}</h2><div class="chips" role="group" aria-label="${g}">${ts.map((t) => chip(t)).join("")}</div>`).join("")}
+      <h2>Or</h2><div class="chips" role="group" aria-label="Or">${chip("Nothing yet")}${chip("Something else")}</div>
+      <input type="text" id="other" maxlength="120" placeholder="What else do you use?" aria-label="What else do you use" value="${esc(st.other)}" style="margin-top:10px"${st.tools.includes("Something else") ? "" : " hidden"}></div>
+      <div class="next"><button type="button" class="btn" id="go">Continue</button><button type="button" class="skipq" id="skip">Skip</button></div>`,
+    reach: () => `<h1 tabindex="-1">Where should we send it?</h1><p class="st-sub">We'll review what you shared and get back to you within a day.</p>
+      <form class="form" id="reach" novalidate>
+        <input name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <div class="two"><label>Your name<input type="text" name="name" required autocomplete="name" aria-describedby="note"></label><label><span>Business name <span class="opt-l">(optional)</span></span><input type="text" name="business" autocomplete="organization"></label></div>
+        <div class="two"><label>Email<input type="email" name="email" autocomplete="email" aria-describedby="note"></label><label>Phone<input type="tel" name="phone" autocomplete="tel" aria-describedby="note"></label></div>
+        <label><span>Where's your business at? <span class="opt-l">(optional)</span></span><select name="stage" class="blank"><option value="">Choose one</option><option>Just an idea</option><option>Getting started</option><option>Up and running</option><option>Growing or expanding</option><option>Established, with a team</option></select></label>
+        <label><span>Anything else we should know? <span class="opt-l">(optional)</span></span><textarea name="notes" rows="3" maxlength="1000"></textarea></label>
+        <p class="note" id="note" role="status">Phone or email, either one works. We read every one.</p>
+        <button class="btn" type="submit">Send it to us</button>
+      </form>
+      <p class="fine">Every solution is built around your business. Our <a href="/pricing/">starting prices</a> give you a ballpark. After we talk, we'll review what you need and send your price in writing before anything starts.</p>`,
+    done: () => `<div class="st-done"><h1 tabindex="-1">Got it, ${esc(st.name.split(" ")[0] || "friend")}.</h1><p class="st-sub">We'll get back to you within a day. Want to talk sooner? Grab a time on the calendar.</p>
+      <a class="btn" href="/book/">Book a free call</a>
+      <div class="st-links"><a href="/pricing/">See starting prices</a><a href="/work/">See our work</a><a href="/">Back to home</a></div>
+      <button type="button" class="skipq" id="again" style="margin-top:1rem">Send another</button></div>`,
+  };
+  function chip(t) { const on = st.tools.includes(t); return `<button type="button" class="chip${on ? " on" : ""}" data-t="${esc(t)}" aria-pressed="${on}">${esc(t)}</button>`; }
+
+  // The furthest screen the answers allow, so an old history entry never opens an empty one.
+  function valid(step) {
+    if (st.sent) return "done";
+    if (step === "who" || !st.who) return "who";
+    if (step === "what" || !(st.probs.length || st.own.trim())) return "what";
+    return step === "done" ? "reach" : step;
+  }
+  function show(step, focus = true) {
+    step = valid(step);
+    const i = STEPS.indexOf(step);
+    stage.innerHTML = `<div class="st-step">${VIEWS[step]()}</div>`;
+    bar.style.width = (step === "done" ? 100 : ((i + 1) / (STEPS.length + 1)) * 100) + "%";
+    count.textContent = step === "done" ? "Sent" : `Step ${i + 1} of ${STEPS.length}`;
+    backBtn.style.visibility = step === "who" || step === "done" ? "hidden" : "";
+    wire(step);
+    if (focus) stage.querySelector("h1").focus({ preventScroll: true });
+    scrollTo({ top: 0, behavior: "instant" });
+    track(step);
+  }
+  const go = (step) => { history.pushState({ st: step }, ""); show(step); };
+  const goGo = () => { const n = document.getElementById("pickNote"); if (n && (st.probs.length || st.own.trim())) n.textContent = ""; };
+
+  function wire(step) {
+    let moving = false;
+    if (step === "who") stage.querySelectorAll("[data-who]").forEach((b) => b.onclick = () => {
+      if (moving) return; moving = true;
+      if (st.who !== b.dataset.who) { st.probs = []; st.seeMore = false; }
+      st.who = b.dataset.who; keep();
+      stage.querySelectorAll("[data-who]").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+      setTimeout(() => go("what"), 180);
+    });
+    if (step === "what") {
+      stage.querySelectorAll("[data-p]").forEach((b) => b.onclick = () => {
+        const t = b.dataset.p, on = !st.probs.includes(t);
+        st.probs = on ? [...st.probs, t] : st.probs.filter((x) => x !== t); keep();
+        b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); goGo();
+      });
+      const more = document.getElementById("more");
+      if (more) more.onclick = () => { st.seeMore = true; keep(); show("what", false); const first = P[st.who].more[0]; const el = stage.querySelector(`[data-p="${CSS.escape(first)}"]`); if (el) el.focus(); };
+      const own = document.getElementById("ownText");
+      own.oninput = () => { st.own = own.value; keep(); goGo(); };
+      document.getElementById("own").onsubmit = (e) => { e.preventDefault(); if (st.probs.length || st.own.trim()) go("tools"); };
+      document.getElementById("go").onclick = () => { if (st.probs.length || st.own.trim()) go("tools"); else document.getElementById("pickNote").textContent = "Pick at least one, or say it in your own words."; };
+    }
+    if (step === "tools") {
+      const other = document.getElementById("other");
+      stage.querySelectorAll("[data-t]").forEach((b) => b.onclick = () => {
+        const t = b.dataset.t;
+        if (st.tools.includes(t)) st.tools = st.tools.filter((x) => x !== t);
+        else st.tools = t === "Nothing yet" ? [t] : [...st.tools.filter((x) => x !== "Nothing yet"), t];
+        keep();
+        stage.querySelectorAll("[data-t]").forEach((c) => { const on = st.tools.includes(c.dataset.t); c.classList.toggle("on", on); c.setAttribute("aria-pressed", on); });
+        other.hidden = !st.tools.includes("Something else");
+        if (t === "Something else" && !other.hidden) other.focus();
+      });
+      other.oninput = () => { st.other = other.value; keep(); };
+      document.getElementById("go").onclick = () => go("reach");
+      document.getElementById("skip").onclick = () => { st.tools = []; st.other = ""; keep(); go("reach"); };
+    }
+    if (step === "done") document.getElementById("again").onclick = () => { fresh(); keep(); history.replaceState({ st: "who" }, ""); show("who"); };
+    if (step === "reach") {
+      const f = document.getElementById("reach"), sel = f.elements.stage;
+      sel.onchange = () => sel.classList.toggle("blank", !sel.value);
+      f.onsubmit = send;
+    }
+  }
+
+  let sending = false;
+  async function send(e) {
+    e.preventDefault();
+    if (sending) return;
+    const f = e.target, d = new FormData(f), note = document.getElementById("note"), btn = f.querySelector(".btn");
+    const say = (t, bad) => { note.textContent = t; note.classList.toggle("bad", !!bad); };
+    const wrong = (field, t) => { say(t, true); const el = f.elements[field]; el.setAttribute("aria-invalid", "true"); el.focus(); };
+    f.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
+    const v = (k) => String(d.get(k) || "").trim();
+    const name = v("name"), email = v("email"), phone = v("phone");
+    if (!name) return wrong("name", "Add your name so we know who we're talking to.");
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return wrong("email", "That email doesn't look right.");
+    if (!email && phone.replace(/\D/g, "").length < 7) return wrong("phone", phone ? "That phone number looks short." : "Add a phone number or an email so we can reach you.");
+    const problems = [...st.probs, ...(st.own.trim() ? [st.own.trim()] : [])];
+    const tools = st.tools.map((t) => t === "Something else" && st.other.trim() ? `Something else: ${st.other.trim()}` : t);
+    sending = true; btn.disabled = true; btn.textContent = "Sending..."; say("Sending...");
+    try {
+      const r = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ name, business: v("business"), email, phone, stage: v("stage"), project: v("notes"), company_site: v("company_site"),
+          problems, who: label(st.who), tools, source: AD ? `Start page, ${AD} ad` : "Start page" }) });
+      const out = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(out.error || "That didn't send. Try again in a minute.");
+      st.sent = true; st.name = name; keep();
+      window.fbq && fbq("track", "Lead", { content_name: "Start page" });
+      history.replaceState({ st: "done" }, ""); show("done");
+    } catch (err) {
+      say(err.message, true); btn.disabled = false; btn.textContent = "Send it to us";
+    } finally { sending = false; }
+  }
+
+  backBtn.onclick = () => history.back();
+  addEventListener("popstate", (e) => { if (sending) return history.pushState({ st: "reach" }, ""); show((e.state && e.state.st) || "who"); });
+  // Drop the card's problem from the address so a reload doesn't pick it again.
+  if (pre) { q.delete("p"); history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "")); }
+  if (preWho) { history.replaceState({ st: "who" }, ""); history.pushState({ st: "what" }, ""); show("what", false); }
+  else { const start = st.sent ? "done" : (history.state && history.state.st) || "who"; history.replaceState({ st: valid(start) }, ""); show(start, false); }
+})();
+</script>
+</body>
+</html>

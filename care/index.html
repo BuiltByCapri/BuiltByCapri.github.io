@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Care plans · Built by Capri</title>
-<meta name="description" content="Monthly care for your website or business tools: hosting, fixes, updates and support, even if I didn't build it.">
+<meta name="description" content="Monthly care for your website or business tools: hosting, fixes, updates and support, even if we didn't build it.">
 <link rel="canonical" href="https://builtbycapri.com/care/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Built by Capri">
 <meta property="og:url" content="https://builtbycapri.com/care/">
 <meta property="og:title" content="Care plans · Built by Capri">
-<meta property="og:description" content="Monthly care for your website or business tools: hosting, fixes, updates and support, even if I didn't build it.">
+<meta property="og:description" content="Monthly care for your website or business tools: hosting, fixes, updates and support, even if we didn't build it.">
 <meta property="og:image" content="https://builtbycapri.com/og-emerald.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,7 +42,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.55 var(--sa
 .topnav{gap:1.3rem}.topnav a{position:relative;padding:.3rem 0}
 .topnav a[aria-current]{color:var(--text)!important}
 .topnav a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:-.15rem;height:2px;border-radius:2px;background:#C9A45C}
-@media (max-width:560px){.topnav{gap:1rem}.topnav a[href="/"]{display:none}}
+@media (max-width:560px){.topnav{gap:1rem}.topnav a[href="/"]{display:none}}@media (max-width:460px){.topnav a[href="/blog/"]:not([aria-current]){display:none}}
 .mini{font:700 13px var(--sans);color:#14110C;background:#F3EBDD;padding:.4rem .9rem;border-radius:99px;text-decoration:none}
 
 .intro{padding:clamp(4rem,12vw,8rem) 0 3rem;text-align:center}
@@ -90,9 +90,20 @@ section{padding:4rem 0}
 .reveal.seen{opacity:1;transform:none}
 @media (max-width:760px){.creds{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* A11y pass 12/26: motion stops, 3:1 control borders, 44px targets, visible focus */
+.grad{animation-iteration-count:1!important}
+.btn::after{animation-iteration-count:2!important}
+.aura i{animation:none!important}
+input,textarea,select,.stage,.chip,.go,.opt,.fbtn,.filter button,.filters button{border-color:rgba(217,181,110,.62)!important}
+input:focus-visible,textarea:focus-visible,select:focus-visible,.stage:focus-visible{outline:2px solid #E8C987!important;outline-offset:2px}
+.topnav a{display:inline-flex;align-items:center;min-height:44px}
+.links a,.foot small a{display:inline-flex;align-items:center;min-height:44px}
+.go,.chip{min-height:44px}
+.skip:focus{padding:14px 18px!important}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
-<!-- Meta Pixel Code --><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', '1036106722125920'); fbq('track', 'PageView');</script><noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1036106722125920&ev=PageView&noscript=1"/></noscript><!-- End Meta Pixel Code -->
+<!-- Meta Pixel Code --><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('set','autoConfig',false,'1036106722125920');fbq('init', '1036106722125920'); fbq('track', 'PageView');</script><noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1036106722125920&ev=PageView&noscript=1"/></noscript><!-- End Meta Pixel Code -->
 </head>
 <body>
 <style>.skip{position:absolute;left:-9999px;top:0;z-index:9999}.skip:focus{left:16px;top:16px;background:#FBF4E6;color:#14110C;padding:10px 16px;border-radius:8px;font:600 15px system-ui,sans-serif;text-decoration:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.foot small a{text-decoration:underline;text-underline-offset:3px}</style><a class="skip" href="#main">Skip to content</a>
@@ -100,23 +111,23 @@ section{padding:4rem 0}
 
 <header class="top"><div class="wrap">
   <a class="brand" href="/"><img src="/builtbycapri-logo.png" alt="Built by Capri" width="300" height="128"></a>
-  <nav class="topnav" aria-label="Main"><a href="/">Home</a><a href="/work/">Work</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+  <nav class="topnav" aria-label="Main"><a href="/">Home</a><a href="/work/">Work</a><a href="/pricing/">Pricing</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
 </div></header>
 
 <div class="wrap">
 <main id="main">
   <section class="intro">
     <h1 class="reveal">Care <span class="grad">plans</span></h1>
-    <p class="lead reveal">Already have a website or a tool? I'll keep it running so you don't have to think about it, <b>whether I built it or not.</b></p>
-    <p class="lead reveal" style="font-size:17px;margin-top:1rem">If I build it for you, care is already part of your monthly plan. <a href="/#build" style="color:#E8C987">Build your plan</a></p>
+    <p class="lead reveal">Already have a website or a tool? We'll keep it running so you don't have to think about it, <b>whether we built it or not.</b></p>
+    <p class="lead reveal" style="font-size:17px;margin-top:1rem">If we build it for you, care is already part of your monthly plan. <a href="/start/" style="color:#E8C987">Start here</a></p>
   </section>
   <section>
     <h2 class="reveal">What's included</h2>
     <div class="steps">
-      <div class="step reveal"><i></i><div><h3>Hosting</h3><p>Your site stays online and fast. I host it, or look after it where it already lives.</p></div></div>
-      <div class="step reveal"><i></i><div><h3>Fixes</h3><p>If something breaks, I fix it. That's part of the plan, not an extra bill.</p></div></div>
+      <div class="step reveal"><i></i><div><h3>Hosting</h3><p>Your site stays online and fast. We host it, or look after it where it already lives.</p></div></div>
+      <div class="step reveal"><i></i><div><h3>Fixes</h3><p>If something breaks, we fix it. That's part of the plan, not an extra bill.</p></div></div>
       <div class="step reveal"><i></i><div><h3>Updates and security</h3><p>Software, security certificates and connections like payments and booking are kept current, so nothing quietly stops working.</p></div></div>
-      <div class="step reveal"><i></i><div><h3>A real person</h3><p>Questions go to me, by text or email. No ticket queue.</p></div></div>
+      <div class="step reveal"><i></i><div><h3>A real person</h3><p>Questions go to us, by text or email. No ticket queue.</p></div></div>
     </div>
   </section>
   <section>
@@ -128,34 +139,34 @@ section{padding:4rem 0}
     </div>
   </section>
   <section>
-    <h2 class="reveal">Sites I didn't build</h2>
+    <h2 class="reveal">Sites we didn't build</h2>
     <div class="why">
-      <p class="reveal">Built on Wix, Squarespace, WordPress or by someone who's no longer around? <b>I can take it on.</b> All I need is access.</p>
-      <p class="reveal">I start by looking at what you have and what it needs. Then you get a price in writing, and nothing starts until you say yes.</p>
+      <p class="reveal">Built on Wix, Squarespace, WordPress or by someone who's no longer around? <b>We can take it on.</b> All we need is access.</p>
+      <p class="reveal">We start by looking at what you have and what it needs. Then you get a price in writing, and nothing starts until you say yes.</p>
     </div>
   </section>
   <section>
-    <h2 class="reveal">Software I own</h2>
+    <h2 class="reveal">Software we own</h2>
     <div class="why">
-      <p class="reveal">Some of what I build, like Rent Day, is my own software. You license it as part of your monthly plan instead of paying to have it built from scratch.</p>
+      <p class="reveal">Some of what we build, like NoChase, is our own software. You license it as part of your monthly plan instead of paying to have it built from scratch.</p>
       <p class="reveal"><b>Your records are always yours.</b> Ask for a copy any time.</p>
     </div>
   </section>
   <section>
     <h2 class="reveal">The fine print</h2>
     <div class="steps">
-      <div class="step reveal"><i></i><div><h3>Billed monthly</h3><p>Your plan starts the month you go live, or the month I take over your site.</p></div></div>
-      <div class="step reveal"><i></i><div><h3>Canceling</h3><p>If I built it, there's a 12 month minimum first. Otherwise, just give me 30 days notice.</p></div></div>
+      <div class="step reveal"><i></i><div><h3>Billed monthly</h3><p>Your plan starts the month you go live, or the month we take over your site.</p></div></div>
+      <div class="step reveal"><i></i><div><h3>Canceling</h3><p>If we built it, there's a 12 month minimum first. Otherwise, just give us 30 days notice.</p></div></div>
       <div class="step reveal"><i></i><div><h3>New features</h3><p>Anything new is outside the plan and billed at $75 an hour. You get a total first. <a href="/payments/" style="color:var(--gold)">How payment works</a></p></div></div>
     </div>
   </section>
   <section class="end">
-    <p class="reveal">Tell me what you have and what's bugging you about it.</p>
+    <p class="reveal">Tell us what you have and what's bugging you about it.</p>
     <a class="btn reveal" href="/contact/">Ask about a care plan</a>
   </section>
 </main>
   <footer class="foot">
-    <nav class="links" aria-label="Footer"><a href="/">Home</a><a href="/about/">About</a><a href="/work/">All my work</a><a href="/blog/">Blog</a><a href="/care/">Care plans</a><a href="/salons/">Salons</a><a href="/barbershops/">Barbershops</a><a href="/privacy/">Privacy</a><a href="/tos/">Terms</a></nav>
+    <nav class="links" aria-label="Footer"><a href="/">Home</a><a href="/about/">About</a><a href="/work/">Our work</a><a href="/pricing/">Pricing</a><a href="/blog/">Blog</a><a href="/care/">Care plans</a><a href="/salons/">Salons</a><a href="/barbershops/">Barbershops</a><a href="/privacy/">Privacy</a><a href="/tos/">Terms</a></nav>
     <small>Capri · Built by Capri · Miami · <a href="mailto:hello@builtbycapri.com">hello@builtbycapri.com</a></small>
   </footer>
 </div>

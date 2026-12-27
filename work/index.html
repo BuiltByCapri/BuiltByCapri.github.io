@@ -42,7 +42,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.55 var(--sa
 .topnav{gap:1.3rem}.topnav a{position:relative;padding:.3rem 0}
 .topnav a[aria-current]{color:var(--text)!important}
 .topnav a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:-.15rem;height:2px;border-radius:2px;background:#C9A45C}
-@media (max-width:560px){.topnav{gap:1rem}.topnav a[href="/"]{display:none}}
+@media (max-width:560px){.topnav{gap:1rem}.topnav a[href="/"]{display:none}}@media (max-width:460px){.topnav a[href="/blog/"]:not([aria-current]){display:none}}
 .mini{font:700 13px var(--sans);color:#14110C;background:#F3EBDD;padding:.4rem .9rem;border-radius:99px;text-decoration:none}
 
 .intro{padding:clamp(4rem,12vw,8rem) 0 3rem;text-align:center}
@@ -119,9 +119,21 @@ section{padding:4rem 0}
 .quote p{font:600 clamp(20px,2.2vw,26px)/1.35 var(--sans);letter-spacing:-.02em;margin:0 0 .8rem}
 .quote small{color:var(--dim);font-size:15px}
 @media (max-width:760px){.projects{grid-template-columns:1fr}}
+
+/* A11y pass 12/26: motion stops, 3:1 control borders, 44px targets, visible focus */
+.grad{animation-iteration-count:1!important}
+.btn::after{animation-iteration-count:2!important}
+.aura i{animation:none!important}
+input,textarea,select,.stage,.chip,.go,.opt,.fbtn,.filter button,.filters button{border-color:rgba(217,181,110,.62)!important}
+input:focus-visible,textarea:focus-visible,select:focus-visible,.stage:focus-visible{outline:2px solid #E8C987!important;outline-offset:2px}
+.topnav a{display:inline-flex;align-items:center;min-height:44px}
+.links a,.foot small a{display:inline-flex;align-items:center;min-height:44px}
+.go,.chip{min-height:44px}
+.skip:focus{padding:14px 18px!important}
+.filters button{min-height:44px}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
-<!-- Meta Pixel Code --><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('init', '1036106722125920'); fbq('track', 'PageView');</script><noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1036106722125920&ev=PageView&noscript=1"/></noscript><!-- End Meta Pixel Code -->
+<!-- Meta Pixel Code --><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('set','autoConfig',false,'1036106722125920');fbq('init', '1036106722125920'); fbq('track', 'PageView');</script><noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1036106722125920&ev=PageView&noscript=1"/></noscript><!-- End Meta Pixel Code -->
 </head>
 <body>
 <style>.skip{position:absolute;left:-9999px;top:0;z-index:9999}.skip:focus{left:16px;top:16px;background:#FBF4E6;color:#14110C;padding:10px 16px;border-radius:8px;font:600 15px system-ui,sans-serif;text-decoration:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.foot small a{text-decoration:underline;text-underline-offset:3px}</style><a class="skip" href="#main">Skip to content</a>
@@ -129,15 +141,15 @@ section{padding:4rem 0}
 
 <header class="top"><div class="wrap">
   <a class="brand" href="/"><img src="/builtbycapri-logo.png" alt="Built by Capri" width="300" height="128"></a>
-  <nav class="topnav" aria-label="Main"><a href="/">Home</a><a href="/work/" aria-current="page">Work</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+  <nav class="topnav" aria-label="Main"><a href="/">Home</a><a href="/work/" aria-current="page">Work</a><a href="/pricing/">Pricing</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
 </div></header>
 
 <div class="wrap" style="max-width:68rem">
 <main id="main">
   <section class="intro">
     <p class="eyebrow reveal">Work · Miami</p>
-    <h1 class="reveal">Things I've <span class="grad">built.</span></h1>
-    <p class="lead reveal">Every one started with a problem. Here's the problem, and what I built to fix it.</p>
+    <h1 class="reveal">Things we've <span class="grad">built.</span></h1>
+    <p class="lead reveal">Every one started with a problem. Here's the problem, and what we built to fix it.</p>
   </section>
 
   <div class="filters reveal" id="filters">
@@ -150,13 +162,13 @@ section{padding:4rem 0}
   <h2 class="sr-only">Projects</h2>
   <div class="projects">
       <article class="p reveal" data-f="tools">
-        <a class="shot" href="https://rent-day-demo.vercel.app" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true"><img src="/work/rentday.jpg" alt="Rent Day" loading="lazy"></a>
+        <a class="shot" href="https://nochase-demo.vercel.app" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true"><img src="/work/nochase.jpg" alt="NoChase" loading="lazy"></a>
         <div class="body">
           <p class="meta"><span>For a suite owner</span><b>Live</b></p>
-          <h3>Rent Day</h3>
+          <h3>NoChase</h3>
           <p class="prob">A suite owner was chasing five renters for rent every week.</p>
           <p class="built">A pay link for every renter, text reminders, and late fees that add themselves.</p>
-          <a class="go" href="https://rent-day-demo.vercel.app" target="_blank" rel="noreferrer">Try the demo</a>
+          <a class="go" href="https://nochase-demo.vercel.app" target="_blank" rel="noreferrer">Try the demo</a>
         </div>
       </article>
       <article class="p reveal" data-f="sites">
@@ -182,7 +194,7 @@ section{padding:4rem 0}
       <article class="p reveal" data-f="apps">
         <a class="shot" href="https://eigen.beauty" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true"><img src="/work/eigen.jpg" alt="Eigen" loading="lazy"></a>
         <div class="body">
-          <p class="meta"><span>My brand</span><b>In testing</b></p>
+          <p class="meta"><span>Our own brand</span><b>In testing</b></p>
           <h3>Eigen</h3>
           <p class="prob">Beauty products are made for an average eye nobody has.</p>
           <p class="built">A beauty brand with a scan that measures each eye on its own.</p>
@@ -202,7 +214,7 @@ section{padding:4rem 0}
       <article class="p reveal" data-f="apps">
         <div class="shot"><img src="/work/hablamos.jpg" alt="Hablamos" loading="lazy"></div>
         <div class="body">
-          <p class="meta"><span>With my tutor</span><b>In progress</b></p>
+          <p class="meta"><span>With a tutor</span><b>In progress</b></p>
           <h3>Hablamos</h3>
           <p class="prob">What you learn with a tutor fades between lessons.</p>
           <p class="built">Letters from the tutor, cards, quizzes and a practice call. The tutor sees what to work on next.</p>
@@ -216,7 +228,7 @@ section{padding:4rem 0}
           <h3>Aria</h3>
           <p class="prob">An inbox and calendar that eat the whole day.</p>
           <p class="built">An executive assistant agent that handles the routine and brings a person only the decisions.</p>
-          <a class="go quiet" href="/contact/">Ask me about it</a>
+          <a class="go quiet" href="/contact/">Ask us about it</a>
         </div>
       </article>
       <article class="p reveal" data-f="tools">
@@ -254,7 +266,7 @@ section{padding:4rem 0}
   <div class="quotes">
   <div class="quote reveal">
     <p>"The pay portal that was created for my business made receiving payments so much easier and efficient! I have less stress on me and it helps me keep track of all payments, whether they're on time or late!"</p>
-    <small>Jova A., suite owner, Rent Day</small>
+    <small>Jova A., suite owner, NoChase</small>
   </div>
   <div class="quote reveal">
     <p>"This site is just so beautiful and what I envisioned and even more."</p>
@@ -264,7 +276,7 @@ section{padding:4rem 0}
 
   <section class="end">
     <p class="reveal">Got a problem like one of these?</p>
-    <a class="btn reveal" href="/#build">Build your plan</a>
+    <a class="btn reveal" href="/start/">Start here</a>
   </section>
 
 </main>

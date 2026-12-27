@@ -3,7 +3,7 @@
 // A filled-in "company_site" field is the honeypot: bots fill every field,
 // people never see it, and the request is thanked without sending anything.
 
-const LIMITS = { name: 120, email: 200, phone: 40, project: 4000, timeline: 120, source: 40, business: 160, stage: 60, estimate: 60, item: 200 };
+const LIMITS = { name: 120, email: 200, phone: 40, project: 4000, timeline: 120, source: 40, business: 160, stage: 60, estimate: 60, item: 200, who: 40 };
 
 function clean(value, max) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
@@ -11,7 +11,7 @@ function clean(value, max) {
 
 // The homepage plan builder sends its picks as short lists.
 function list(value) {
-  return Array.isArray(value) ? value.slice(0, 20).map((v) => clean(v, LIMITS.item)).filter(Boolean) : [];
+  return Array.isArray(value) ? value.slice(0, 30).map((v) => clean(v, LIMITS.item)).filter(Boolean) : [];
 }
 
 function escapeHtml(text) {
@@ -57,6 +57,8 @@ module.exports = async (req, res) => {
   const problems = list(body.problems);
   const services = list(body.services);
   const estimate = clean(body.estimate, LIMITS.estimate);
+  const who = clean(body.who, LIMITS.who);
+  const tools = list(body.tools);
 
   if (!name || !(project || problems.length) || !(hasEmail || hasPhone)) {
     return done(400, { error: "Add your name, a working email or phone number, and a line about the project." }, "?sent=0");
@@ -65,8 +67,10 @@ module.exports = async (req, res) => {
 
   const lines = [
     business && `Business: ${business}`,
+    who && `For: ${who}`,
     stage && `Stage: ${stage}`,
     problems.length && `\nWhat's going on:\n${problems.map((p) => `- ${p}`).join("\n")}`,
+    tools.length && `\nUses now: ${tools.join(", ")}`,
     services.length && `\nRecommended:\n${services.map((s) => `- ${s}`).join("\n")}`,
     estimate && `\nEstimate: ${estimate}`,
     project && `\n${problems.length ? "Notes:\n" : ""}${project}`,
