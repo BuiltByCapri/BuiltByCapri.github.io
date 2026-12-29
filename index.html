@@ -488,8 +488,10 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,.stage:focus-vis
 .go,.chip{min-height:44px}
 .skip:focus{padding:14px 18px!important}
 .filters button{min-height:44px}
+
+@media (max-width:560px){.topnav a[href="/"]{display:none!important}}@media (max-width:460px){.topnav a[href="/blog/"]:not([aria-current]){display:none!important}}@media (max-width:400px){.topnav{gap:.8rem!important}}
 </style>
-<script>if(location.hash==="#plan"||location.hash==="#build")location.replace("/start/"+location.search);if(location.hash==="#launch"||location.hash==="#partner")location.replace("/pricing/");window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
+<script>if(location.hash==="#plan"||location.hash==="#build")location.replace("/start/"+location.search);if(location.hash==="#launch")location.replace("/services/owners/");if(location.hash==="#partner")location.replace("/services/custom/");window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <!-- Meta Pixel Code --><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('set', 'autoConfig', false, '1036106722125920'); fbq('init', '1036106722125920'); fbq('track', 'PageView');</script><noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1036106722125920&ev=PageView&noscript=1"/></noscript><!-- End Meta Pixel Code -->
 </head>
@@ -499,7 +501,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,.stage:focus-vis
 
 <header class="top"><div class="wrap">
   <a class="brand" href="/"><img src="/builtbycapri-logo.png" alt="Built by Capri" width="300" height="128"></a>
-  <nav class="topnav" aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/work/">Work</a><a href="/pricing/">Pricing</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+  <nav class="topnav" aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/work/">Work</a><a href="/services/">Services</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
 </div></header>
 
 <main id="main">
@@ -516,12 +518,12 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,.stage:focus-vis
       <div class="size reveal">
         <h3>Just starting, or running it yourself</h3>
         <p>Launch your business, build a website, or set up booking and payments.</p>
-        <p class="from"><a href="/pricing/#owners">See starting prices</a></p>
+        <p class="from"><a href="/services/owners/">Services for independent owners</a></p>
       </div>
       <div class="size reveal">
         <h3>A team, locations or departments</h3>
         <p>We experience the friction. We engineer the fix. It starts with a diagnostic of how your operation runs, and every project is quoted.</p>
-        <p class="from"><a href="/pricing/#teams">How larger projects work</a></p>
+        <p class="from"><a href="/services/custom/">How larger projects work</a></p>
       </div>
     </div>
     <p class="size-link reveal">In hospitality? <a href="/hospitality/">See how we work with restaurants, hotels and tours</a></p>
@@ -567,7 +569,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,.stage:focus-vis
 
 
   <footer class="foot">
-    <nav class="links" aria-label="Footer"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/work/">Our work</a><a href="/pricing/">Pricing</a><a href="/blog/">Blog</a><a href="/care/">Care plans</a><a href="/hospitality/">Hospitality</a><a href="/salons/">Salons</a><a href="/barbershops/">Barbershops</a><a href="/privacy/site/">Privacy</a><a href="/privacy/">Aria privacy</a><a href="/tos/">Terms</a></nav>
+    <nav class="links" aria-label="Footer"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/work/">Our work</a><a href="/services/">Services</a><a href="/blog/">Blog</a><a href="/care/">Care plans</a><a href="/hospitality/">Hospitality</a><a href="/salons/">Salons</a><a href="/barbershops/">Barbershops</a><a href="/privacy/site/">Privacy</a><a href="/privacy/">Aria privacy</a><a href="/tos/">Terms</a></nav>
     <small>Capri · Built by Capri · Miami · <a href="mailto:hello@builtbycapri.com">hello@builtbycapri.com</a></small>
   </footer>
 </div>
