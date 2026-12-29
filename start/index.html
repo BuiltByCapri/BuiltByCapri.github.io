@@ -157,6 +157,10 @@ textarea{resize:vertical;line-height:1.4}
 .st-links{display:flex;gap:1.4rem;flex-wrap:wrap;margin-top:1.4rem}
 .st-links a{color:var(--gold);font-weight:600;display:inline-flex;align-items:center;min-height:44px}
 @media (prefers-reduced-motion:reduce){.st-step{animation:none}.st-bar i{transition:none}}
+
+@media (max-width:560px){.topnav{gap:1rem!important}.topnav a[href="/"]{display:none!important}}@media (max-width:460px){.topnav a[href="/blog/"]{display:none!important}}
+
+@media (max-width:560px){.topnav a[href="/"]{display:none!important}}@media (max-width:460px){.topnav a[href="/blog/"]:not([aria-current]){display:none!important}}@media (max-width:400px){.topnav{gap:.8rem!important}}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -170,7 +174,7 @@ textarea{resize:vertical;line-height:1.4}
 
 <header class="top"><div class="wrap">
   <a class="brand" href="/"><img src="/builtbycapri-logo.png" alt="Built by Capri" width="300" height="128"></a>
-  <nav class="topnav" aria-label="Main"><a href="/">Home</a><a href="/work/">Work</a><a href="/pricing/">Pricing</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+  <nav class="topnav" aria-label="Main"><a href="/">Home</a><a href="/work/">Work</a><a href="/services/">Services</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
 </div></header>
 
 <div class="wrap">
@@ -184,7 +188,7 @@ textarea{resize:vertical;line-height:1.4}
   <noscript><p class="st-sub">This page needs JavaScript. You can also email <a href="mailto:hello@builtbycapri.com">hello@builtbycapri.com</a> or use the <a href="/contact/">contact page</a>.</p></noscript>
 </main>
   <footer class="foot">
-    <nav class="links" aria-label="Footer"><a href="/">Home</a><a href="/about/">About</a><a href="/work/">Our work</a><a href="/pricing/">Pricing</a><a href="/blog/">Blog</a><a href="/care/">Care plans</a><a href="/salons/">Salons</a><a href="/barbershops/">Barbershops</a><a href="/privacy/">Privacy</a><a href="/tos/">Terms</a></nav>
+    <nav class="links" aria-label="Footer"><a href="/">Home</a><a href="/about/">About</a><a href="/work/">Our work</a><a href="/services/">Services</a><a href="/blog/">Blog</a><a href="/care/">Care plans</a><a href="/hospitality/">Hospitality</a><a href="/salons/">Salons</a><a href="/barbershops/">Barbershops</a><a href="/privacy/">Privacy</a><a href="/tos/">Terms</a></nav>
     <small>Capri · Built by Capri · Miami · <a href="mailto:hello@builtbycapri.com">hello@builtbycapri.com</a></small>
   </footer>
 </div>
@@ -262,10 +266,10 @@ textarea{resize:vertical;line-height:1.4}
         <p class="note" id="note" role="status">Phone or email, either one works. We read every one.</p>
         <button class="btn" type="submit">Send it to us</button>
       </form>
-      <p class="fine">Every solution is built around your business. Our <a href="/pricing/">starting prices</a> give you a ballpark. After we talk, we'll review what you need and send your price in writing before anything starts.</p>`,
+      <p class="fine">Every solution is built around your business. After we talk, we'll review what you need and send your price in writing before anything starts.</p>`,
     done: () => `<div class="st-done"><h1 tabindex="-1">Got it, ${esc(st.name.split(" ")[0] || "friend")}.</h1><p class="st-sub">We'll get back to you within a day. Want to talk sooner? Grab a time on the calendar.</p>
       <a class="btn" href="/book/">Book a free call</a>
-      <div class="st-links"><a href="/pricing/">See starting prices</a><a href="/work/">See our work</a><a href="/">Back to home</a></div>
+      <div class="st-links"><a href="/services/">See our services</a><a href="/work/">See our work</a><a href="/">Back to home</a></div>
       <button type="button" class="skipq" id="again" style="margin-top:1rem">Send another</button></div>`,
   };
   function chip(t) { const on = st.tools.includes(t); return `<button type="button" class="chip${on ? " on" : ""}" data-t="${esc(t)}" aria-pressed="${on}">${esc(t)}</button>`; }

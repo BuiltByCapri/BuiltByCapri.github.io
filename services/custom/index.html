@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Consulting and custom builds · Built by Capri</title>
+<meta name="description" content="Consulting and custom builds for groups, multi-location operators and growing teams. A diagnostic, a roadmap, then the build, each engagement quoted.">
+<link rel="canonical" href="https://builtbycapri.com/services/custom/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Built by Capri">
+<meta property="og:url" content="https://builtbycapri.com/services/custom/">
+<meta property="og:title" content="Consulting and custom builds · Built by Capri">
+<meta property="og:description" content="Consulting and custom builds for groups, multi-location operators and growing teams. A diagnostic, a roadmap, then the build, each engagement quoted.">
+<meta property="og:image" content="https://builtbycapri.com/og-emerald.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#020D09; --text:#F3EBDD; --dim:#A49C8E; --line:rgba(217,181,110,.32); --gold:#E8C987;
+  --grad:linear-gradient(100deg,#C9A45C 0%,#E8C987 28%,#FFF4DA 50%,#E8C987 72%,#C9A45C 100%);
+  --sans:"Manrope",system-ui,sans-serif; --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.55 var(--sans);letter-spacing:-.01em;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.wrap{max-width:60rem;margin:0 auto;padding:0 20px}
+.aura{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.aura i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(90px);opacity:.34;animation:float 20s ease-in-out infinite alternate}
+.aura i:nth-child(1){background:#0E6B47;left:-20vmax;top:-30vmax}
+.aura i:nth-child(2){background:#1FA572;right:-25vmax;top:-10vmax;animation-delay:-7s;opacity:.2}
+@keyframes float{to{transform:translate(10vmax,8vmax) scale(1.15)}}
+
+.top{position:sticky;top:0;z-index:10;background:rgba(2,13,9,.94);border-bottom:1px solid var(--line)}
+.top .wrap{max-width:68rem;display:flex;justify-content:space-between;align-items:center;height:60px}
+.brand{font:600 17px var(--sans);color:var(--text);text-decoration:none;letter-spacing:-.02em}
+.brand img{display:block;height:46px;width:auto}
+.topnav{display:flex;align-items:center;gap:1.1rem}
+.topnav a:not(.mini){color:var(--dim);text-decoration:none;font:600 14px var(--sans)}
+.topnav{gap:1.3rem}.topnav a{position:relative;padding:.3rem 0}
+.topnav a[aria-current]{color:var(--text)!important}
+.topnav a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:-.15rem;height:2px;border-radius:2px;background:#C9A45C}
+@media (max-width:560px){.topnav{gap:1rem}.topnav a[href="/"]{display:none}}@media (max-width:460px){.topnav a[href="/blog/"]:not([aria-current]){display:none}}
+.mini{font:700 13px var(--sans);color:#14110C;background:#F3EBDD;padding:.4rem .9rem;border-radius:99px;text-decoration:none}
+
+.intro{padding:clamp(4rem,12vw,8rem) 0 3rem;text-align:center}
+.eyebrow{font:600 15px var(--sans);color:var(--dim);margin:0 0 1rem}
+h1{font:700 clamp(44px,8vw,88px)/1.02 var(--sans);letter-spacing:-.045em;margin:0}
+.grad{background:var(--grad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s linear infinite}
+@keyframes sheen{to{background-position:200% 0}}
+.intro .lead{font:500 clamp(19px,2.6vw,23px)/1.45 var(--sans);color:var(--dim);max-width:38rem;margin:1.6rem auto 0}
+.intro .lead b{color:var(--text);font-weight:600}
+
+h2{font:700 clamp(32px,5vw,52px)/1.05 var(--sans);letter-spacing:-.04em;margin:0 0 1.6rem;text-align:center}
+section{padding:4rem 0}
+.creds{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.cred{border:1px solid var(--line);border-radius:24px;padding:1.6rem}
+.cred .k{font:800 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 .6rem}
+.cred h3{font:700 22px/1.2 var(--sans);letter-spacing:-.025em;margin:0 0 .3rem}
+.cred .sm{color:var(--dim);font-size:14px;margin:0 0 1rem}
+.cred p{margin:0;color:var(--dim);font-size:16px}
+.cred p b{color:var(--text);font-weight:600}
+
+.steps{display:grid;gap:1.1rem;max-width:44rem;margin:0 auto}
+.step{display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:start;padding:1.4rem 0;border-top:1px solid var(--line)}
+.step:last-child{border-bottom:1px solid var(--line)}
+.step i{font-style:normal;width:12px;height:12px;border-radius:50%;margin-top:.55rem;background:#C9A45C;box-shadow:0 0 18px rgba(232,201,135,.6)}
+.step h3{font:700 22px/1.2 var(--sans);letter-spacing:-.025em;margin:0 0 .3rem}
+.step p{margin:0;color:var(--dim)}
+
+.why{max-width:40rem;margin:0 auto}
+.why p{font:500 clamp(18px,2.2vw,20px)/1.6 var(--sans);color:var(--dim);margin:0 0 1.2rem}
+.why p b{color:var(--text);font-weight:600}
+
+.end{text-align:center;padding:4rem 0 3rem}
+.end p{color:var(--dim);font-size:19px;margin:0 0 1.8rem}
+.btn{position:relative;overflow:hidden;font:700 17px var(--sans);background:linear-gradient(180deg,#FBF4E6,#E8DCC4);color:#14110C;border:0;border-radius:99px;padding:1rem 1.7rem;text-decoration:none;display:inline-block;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(201,164,92,.55),0 8px 30px -14px rgba(217,181,110,.45)}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.9),transparent);transform:skewX(-20deg);animation:glint 3.6s ease-in-out infinite}
+@keyframes glint{0%,60%{left:-60%}100%{left:130%}}
+
+.foot{text-align:center;padding:2rem 0 5rem}
+.links{display:flex;gap:1.4rem;justify-content:center;flex-wrap:wrap}
+.links a,.foot small a{color:var(--dim);text-decoration:none;font-size:15px}
+.foot small{display:block;color:var(--dim);margin-top:1.4rem;font-size:14px}
+@media (hover:hover){.links a:hover,.foot small a:hover,.topnav a:not(.mini):hover{color:var(--gold)}}
+
+.pr{display:grid;gap:0;max-width:46rem;margin:0 auto}
+.row{display:grid;grid-template-columns:1fr auto;gap:.4rem 1.5rem;align-items:baseline;padding:1.25rem 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row h3{font:700 20px/1.25 var(--sans);letter-spacing:-.02em;margin:0}
+.row p{grid-column:1;margin:0;color:var(--dim);font-size:15.5px}
+.row .amt{grid-column:2;grid-row:1 / span 2;text-align:right;font:700 20px/1.25 var(--sans);color:var(--gold);letter-spacing:-.02em;white-space:nowrap}
+.row .amt small{display:block;font:500 14.5px var(--sans);color:var(--dim);letter-spacing:0}
+.row .amt.talk{font-size:16px;color:var(--text)}
+@media (max-width:560px){.row{grid-template-columns:1fr}.row .amt{grid-column:1;grid-row:auto;text-align:left}}
+.sec-note{color:var(--dim);text-align:center;max-width:36rem;margin:-1rem auto 1.8rem}
+.terms{max-width:46rem;margin:0 auto;color:var(--dim)}
+.terms li{margin:0 0 .6rem}.terms b{color:var(--text);font-weight:600}
+.terms a,.sec-note a{color:var(--gold)}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;max-width:56rem;margin:0 auto}
+.door{display:block;border:1px solid var(--line);border-radius:24px;padding:2rem;text-decoration:none;color:var(--text)}
+.door h2{text-align:left;font-size:clamp(26px,3.4vw,34px);margin:0 0 .8rem}
+.door p{color:var(--dim);margin:0 0 1.4rem}
+.door span{color:var(--gold);font-weight:700}
+@media (hover:hover){.door:hover{border-color:var(--gold)}}
+.door:focus-visible{outline:2px solid #E8C987;outline-offset:3px}
+@media (max-width:760px){.doors{grid-template-columns:1fr}}
+.track{border-top:1px solid var(--line);padding-top:5rem}
+.sub-h{font:700 clamp(24px,3.4vw,32px)/1.1 var(--sans);letter-spacing:-.03em;text-align:center;margin:3.5rem 0 1.2rem}
+.row h4{font:700 20px/1.25 var(--sans);letter-spacing:-.02em;margin:0}
+.jump{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}
+.jump a{color:var(--gold);font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.seen{opacity:1;transform:none}
+@media (max-width:760px){.creds{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* A11y pass 12/26: motion stops, 3:1 control borders, 44px targets, visible focus */
+.grad{animation-iteration-count:1!important}
+.btn::after{animation-iteration-count:2!important}
+.aura i{animation:none!important}
+input,textarea,select,.stage,.chip,.go,.opt,.fbtn,.filter button,.filters button{border-color:rgba(217,181,110,.62)!important}
+input:focus-visible,textarea:focus-visible,select:focus-visible,.stage:focus-visible{outline:2px solid #E8C987!important;outline-offset:2px}
+.topnav a{display:inline-flex;align-items:center;min-height:44px}
+.links a,.foot small a{display:inline-flex;align-items:center;min-height:44px}
+.go,.chip{min-height:44px}
+.skip:focus{padding:14px 18px!important}
+
+@media (max-width:560px){.topnav a[href="/"]{display:none!important}}@media (max-width:460px){.topnav a[href="/blog/"]:not([aria-current]){display:none!important}}@media (max-width:400px){.topnav{gap:.8rem!important}}
+</style>
+<script defer src="/_vercel/insights/script.js"></script>
+<!-- Meta Pixel Code --><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('set','autoConfig',false,'1036106722125920');fbq('init', '1036106722125920'); fbq('track', 'PageView');</script><noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1036106722125920&ev=PageView&noscript=1"/></noscript><!-- End Meta Pixel Code -->
+</head>
+<body>
+<style>.skip{position:absolute;left:-9999px;top:0;z-index:9999}.skip:focus{left:16px;top:16px;background:#FBF4E6;color:#14110C;padding:10px 16px;border-radius:8px;font:600 15px system-ui,sans-serif;text-decoration:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.foot small a{text-decoration:underline;text-underline-offset:3px}</style><a class="skip" href="#main">Skip to content</a>
+<div class="aura" aria-hidden="true"><i></i><i></i></div>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/builtbycapri-logo.png" alt="Built by Capri" width="300" height="128"></a>
+  <nav class="topnav" aria-label="Main"><a href="/">Home</a><a href="/work/">Work</a><a href="/services/" aria-current="page">Services</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+</div></header>
+
+<div class="wrap">
+<main id="main">
+  <section class="intro">
+    <h1 class="reveal">Consulting and custom builds</h1>
+    <p class="lead reveal">For groups, multi-location operators and growing teams. <b>We experience the friction. We engineer the fix.</b> Every engagement is quoted for your operation, in writing, before anything starts.</p>
+  </section>
+
+  <section>
+    <h2 class="reveal">How it works</h2>
+    <div class="pr">
+      <div class="row reveal"><h3>Diagnostic</h3><span class="amt talk">Quoted</span><p>We experience your business the way your customers do, talk with your leadership and staff, and map your workflows and systems. You get a roadmap: what to fix first, what it costs, how long it takes, and how we'll measure it.</p></div>
+      <div class="row reveal"><h3>Implementation</h3><span class="amt talk">Quoted</span><p>We build and connect what the roadmap calls for: custom software, integrations, automations and AI agents. We test it, launch it and train your team on it.</p></div>
+      <div class="row reveal"><h3>Ongoing support</h3><span class="amt talk">Quoted</span><p>Your systems licensed, hosted, maintained and improved through a monthly plan sized to what your business relies on.</p></div>
+    </div>
+    <p class="sec-note reveal" style="margin-top:1.4rem">Restaurant, hotel or tour company? See <a href="/hospitality/">how we work with hospitality</a>.</p>
+  </section>
+
+  <section>
+    <h2 class="reveal">How payment works</h2>
+    <ul class="terms reveal">
+      <li><b>You get a written proposal</b> with the scope, the price and the milestones you pay on.</li>
+      <li><b>The monthly plan and its terms</b> are set out in the same proposal.</li>
+      <li><b>Accounts and subscriptions in your name</b> stay yours, and so does your data.</li>
+    </ul>
+  </section>
+
+  <section class="end">
+    <p class="reveal">Tell us how your operation runs today.</p>
+    <a class="btn reveal" href="/start/">Start here</a>
+  </section>
+
+</main>
+  <footer class="foot">
+    <nav class="links" aria-label="Footer"><a href="/">Home</a><a href="/about/">About</a><a href="/work/">Our work</a><a href="/services/">Services</a><a href="/blog/">Blog</a><a href="/care/">Care plans</a><a href="/hospitality/">Hospitality</a><a href="/salons/">Salons</a><a href="/barbershops/">Barbershops</a><a href="/privacy/">Privacy</a><a href="/tos/">Terms</a></nav>
+    <small>Capri · Built by Capri · Miami · <a href="mailto:hello@builtbycapri.com">hello@builtbycapri.com</a></small>
+  </footer>
+</div>
+
+<script>
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("seen"); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+</script>
+</body>
+</html>

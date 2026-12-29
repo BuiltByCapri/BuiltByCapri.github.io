@@ -106,6 +106,7 @@ section{padding:4rem 0}
 .p h3{font:700 24px/1.15 var(--sans);letter-spacing:-.03em;margin:0 0 .7rem}
 .p .prob{color:var(--gold);margin:0 0 .5rem;font-size:16px}
 .p .built{color:var(--dim);margin:0 0 1.2rem;font-size:16px}
+.p .saw{color:var(--text);margin:0 0 .5rem;font-size:16px}
 .p .go{margin-top:auto;align-self:flex-start;color:var(--text);text-decoration:none;font:700 14px var(--sans);border:1px solid var(--line);border-radius:99px;padding:.55rem 1rem}
 @media (hover:hover){.p .go:hover{border-color:var(--gold);color:var(--gold)}}
 .p .go.quiet{border-style:dashed;color:var(--dim)}
@@ -131,6 +132,8 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,.stage:focus-vis
 .go,.chip{min-height:44px}
 .skip:focus{padding:14px 18px!important}
 .filters button{min-height:44px}
+
+@media (max-width:560px){.topnav a[href="/"]{display:none!important}}@media (max-width:460px){.topnav a[href="/blog/"]:not([aria-current]){display:none!important}}@media (max-width:400px){.topnav{gap:.8rem!important}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 <!-- Meta Pixel Code --><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js'); fbq('set','autoConfig',false,'1036106722125920');fbq('init', '1036106722125920'); fbq('track', 'PageView');</script><noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1036106722125920&ev=PageView&noscript=1"/></noscript><!-- End Meta Pixel Code -->
@@ -141,7 +144,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,.stage:focus-vis
 
 <header class="top"><div class="wrap">
   <a class="brand" href="/"><img src="/builtbycapri-logo.png" alt="Built by Capri" width="300" height="128"></a>
-  <nav class="topnav" aria-label="Main"><a href="/">Home</a><a href="/work/" aria-current="page">Work</a><a href="/pricing/">Pricing</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+  <nav class="topnav" aria-label="Main"><a href="/">Home</a><a href="/work/" aria-current="page">Work</a><a href="/services/">Services</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
 </div></header>
 
 <div class="wrap" style="max-width:68rem">
@@ -162,33 +165,35 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,.stage:focus-vis
   <h2 class="sr-only">Projects</h2>
   <div class="projects">
       <article class="p reveal" data-f="tools">
+        <a class="shot" href="/hospitality/" tabindex="-1" aria-hidden="true"><img src="/work/restaurant.jpg" alt="" loading="lazy"></a>
+        <div class="body">
+          <p class="meta"><span>For a restaurant</span><b>In progress</b></p>
+          <h3>Restaurant operations audit</h3>
+          <p class="prob">Sales were steady, but the owner couldn&#x27;t see where the money went.</p>
+          <p class="saw">We spent time in the room first and watched how orders, pickup and seating actually moved.</p>
+          <p class="built">We traced the money across six systems, from the registers to the delivery apps and their payouts, found where margin was leaking, and are rebuilding the menu, the room and ordering around it.</p>
+          <a class="go" href="/hospitality/">How we work with hospitality</a>
+        </div>
+      </article>
+      <article class="p reveal" data-f="tools">
         <a class="shot" href="https://nochase-demo.vercel.app" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true"><img src="/work/nochase.jpg" alt="NoChase" loading="lazy"></a>
         <div class="body">
           <p class="meta"><span>For a suite owner</span><b>Live</b></p>
           <h3>NoChase</h3>
           <p class="prob">A suite owner was chasing five renters for rent every week.</p>
+          <p class="saw">Before building anything, we sat down with her and learned how rent really came in: a text to each renter, every week.</p>
           <p class="built">A pay link for every renter, text reminders, and late fees that add themselves.</p>
           <a class="go" href="https://nochase-demo.vercel.app" target="_blank" rel="noreferrer">Try the demo</a>
         </div>
       </article>
-      <article class="p reveal" data-f="sites">
-        <a class="shot" href="/salons/" tabindex="-1" aria-hidden="true"><img src="/work/casaluz.jpg" alt="Casa Luz" loading="lazy"></a>
+      <article class="p reveal" data-f="apps">
+        <div class="shot"><img src="/work/aria.jpg" alt="Aria" loading="lazy"></div>
         <div class="body">
-          <p class="meta"><span>Salon demo</span><b>Live</b></p>
-          <h3>Casa Luz</h3>
-          <p class="prob">Bookings stuck in DMs and phone calls.</p>
-          <p class="built">Online booking: pick a stylist, book a group, pay a deposit, and get texts that bring clients back.</p>
-          <a class="go" href="/salons/">See the salon site</a>
-        </div>
-      </article>
-      <article class="p reveal" data-f="sites">
-        <a class="shot" href="/barbershops/" tabindex="-1" aria-hidden="true"><img src="/work/navaja.jpg" alt="Navaja" loading="lazy"></a>
-        <div class="body">
-          <p class="meta"><span>Barbershop demo</span><b>Live</b></p>
-          <h3>Navaja</h3>
-          <p class="prob">Clients guessing who&#x27;s free and when.</p>
-          <p class="built">Choose your barber, see real openings, and book two chairs at once.</p>
-          <a class="go" href="/barbershops/">See the barbershop site</a>
+          <p class="meta"><span>AI agent</span><b>Demo</b></p>
+          <h3>Aria</h3>
+          <p class="prob">An inbox and calendar that eat the whole day.</p>
+          <p class="built">An executive assistant agent that handles the routine and brings a person only the decisions.</p>
+          <a class="go quiet" href="/contact/">Ask us about it</a>
         </div>
       </article>
       <article class="p reveal" data-f="apps">
@@ -201,7 +206,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,.stage:focus-vis
           <a class="go" href="https://eigen.beauty" target="_blank" rel="noreferrer">Visit eigen.beauty</a>
         </div>
       </article>
-      <article class="p reveal" data-f="sites">
+      <article class="p reveal" id="wondersaurs" data-f="sites">
         <a class="shot" href="https://wondersaurs.com" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true"><img src="/work/wondersaurs.jpg" alt="Wondersaurs" loading="lazy"></a>
         <div class="body">
           <p class="meta"><span>For Raine Bowe</span><b>Live</b></p>
@@ -221,14 +226,14 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,.stage:focus-vis
           <span class="go quiet">In progress</span>
         </div>
       </article>
-      <article class="p reveal" data-f="apps">
-        <div class="shot"><img src="/work/aria.jpg" alt="Aria" loading="lazy"></div>
+      <article class="p reveal" data-f="sites">
+        <a class="shot" href="/salons/" tabindex="-1" aria-hidden="true"><img src="/work/casaluz.jpg" alt="Casa Luz" loading="lazy"></a>
         <div class="body">
-          <p class="meta"><span>AI agent</span><b>Demo</b></p>
-          <h3>Aria</h3>
-          <p class="prob">An inbox and calendar that eat the whole day.</p>
-          <p class="built">An executive assistant agent that handles the routine and brings a person only the decisions.</p>
-          <a class="go quiet" href="/contact/">Ask us about it</a>
+          <p class="meta"><span>Salon demo</span><b>Live</b></p>
+          <h3>Casa Luz</h3>
+          <p class="prob">Bookings stuck in DMs and phone calls.</p>
+          <p class="built">Online booking: pick a stylist, book a group, pay a deposit, and get texts that bring clients back.</p>
+          <a class="go" href="/salons/">See the salon site</a>
         </div>
       </article>
       <article class="p reveal" data-f="tools">
@@ -257,7 +262,8 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,.stage:focus-vis
           <p class="meta"><span>Past work</span><b>Offline</b></p>
           <h3>LashMap</h3>
           <p class="prob">Lash artists measuring by eye.</p>
-          <p class="built">AI lash measurement and mapping. Where Eigen&#x27;s measurement engine started.</p>
+          <p class="saw">It started in the chair, as the client getting a different map and style from every lash tech.</p>
+          <p class="built">AI lash measurement and mapping, built with a back-end partner. Where Eigen&#x27;s measurement engine started.</p>
           <span class="go quiet">Past project</span>
         </div>
       </article>
@@ -281,7 +287,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,.stage:focus-vis
 
 </main>
   <footer class="foot">
-    <nav class="links" aria-label="Footer"><a href="/">Home</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/blog/">Blog</a><a href="/salons/">Salons</a><a href="/barbershops/">Barbershops</a><a href="/privacy/">Privacy</a><a href="/tos/">Terms</a></nav>
+    <nav class="links" aria-label="Footer"><a href="/">Home</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/blog/">Blog</a><a href="/hospitality/">Hospitality</a><a href="/salons/">Salons</a><a href="/barbershops/">Barbershops</a><a href="/privacy/">Privacy</a><a href="/tos/">Terms</a></nav>
     <small>Capri · Built by Capri · Miami · <a href="mailto:hello@builtbycapri.com">hello@builtbycapri.com</a></small>
   </footer>
 </div>
